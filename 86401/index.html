@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>第 86,401 秒 · The 86,401st Second</title>
+  <meta name="description" content="我们以为自己在管理时间，却从未真正看清过一秒钟的模样。" />
+  <link rel="canonical" href="https://pure-milk-ole.github.io/shui-dao-liu-sui-/86401/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="第 86,401 秒 · The 86,401st Second" />
+  <meta property="og:description" content="我们以为自己在管理时间，却从未真正看清过一秒钟的模样。" />
+  <meta property="og:url" content="https://pure-milk-ole.github.io/shui-dao-liu-sui-/86401/" />
+  <meta property="og:image" content="https://pure-milk-ole.github.io/shui-dao-liu-sui-/86401/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="第 86,401 秒 · The 86,401st Second" />
+  <meta name="twitter:description" content="我们以为自己在管理时间，却从未真正看清过一秒钟的模样。" />
+  <meta name="twitter:image" content="https://pure-milk-ole.github.io/shui-dao-liu-sui-/86401/og.jpg" />
+  <meta name="twitter:url" content="https://pure-milk-ole.github.io/shui-dao-liu-sui-/86401/" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Standard UMD Three.js r128 (Zero ESM importmap failures) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & BASE RESET
+       ============================================================ */
+    :root {
+      --bg-obsidian: #05070e;
+      --accent-sky: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-rose: #f43f5e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       FULLSCREEN THREE.JS WEBGL CANVAS (ALWAYS RECEIVES POINTERS)
+       ============================================================ */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #webgl-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    #webgl-canvas.split-mode {
+      cursor: ew-resize;
+    }
+
+    /* ============================================================
+       ACT 0A & 0B: STERILE CORPORATE POWERPOINT DECK
+       ============================================================ */
+    #ppt-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      background: #e6ebf1;
+      perspective: 1400px;
+      pointer-events: auto;
+      transition: opacity 0.45s ease;
+    }
+
+    #ppt-stage.non-interactive {
+      pointer-events: none !important;
+    }
+
+    #ppt-window {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #edf1f6;
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ppt-chrome {
+      background: #1b4f8a;
+      color: #ffffff;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .ppt-ribbon {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      color: #475569;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 16px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .ppt-ribbon span.active-tab {
+      color: #1b4f8a;
+      font-weight: 600;
+      border-bottom: 2px solid #1b4f8a;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ppt-workspace {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      padding-bottom: 72px;
+      background: #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ppt-slide-card {
+      width: min(960px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 156px);
+      background: #ffffff;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+      border: 1px solid #cbd5e1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #1e293b;
+      border-radius: 6px;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .ppt-workspace { padding: 10px; padding-bottom: 74px; }
+      .ppt-slide-card {
+        aspect-ratio: auto;
+        height: 100%;
+        max-height: 100%;
+      }
+      .ppt-ribbon { display: none; }
+    }
+
+    .ppt-blue-header {
+      background: linear-gradient(90deg, #1b4f8a 0%, #2563a6 100%);
+      color: #ffffff;
+    }
+
+    /* Shatter Cracks Overlay (ALWAYS pointer-events: none) */
+    #ppt-crack-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    .crack-path {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      transition: stroke-dashoffset 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cracking #ppt-crack-svg { opacity: 1; }
+    .cracking .crack-path { stroke-dashoffset: 0; }
+
+    @keyframes glitchShake {
+      0%   { transform: translate(0, 0) skew(0deg); }
+      20%  { transform: translate(-5px, 3px) skew(-1.5deg); filter: contrast(1.25) saturate(1.5); }
+      40%  { transform: translate(6px, -3px) skew(1.8deg); filter: hue-rotate(24deg); }
+      60%  { transform: translate(-4px, -2px) skew(-1.1deg); }
+      80%  { transform: translate(4px, 2px) skew(0.9deg); filter: hue-rotate(-18deg); }
+      100% { transform: translate(0, 0) skew(0deg); }
+    }
+
+    .ppt-glitching {
+      animation: glitchShake 0.34s linear infinite;
+    }
+
+    .ppt-shattering {
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.78s ease, filter 0.78s ease !important;
+      transform: perspective(1200px) rotateX(18deg) rotateY(-10deg) translateZ(-260px) scale(0.84) !important;
+      opacity: 0 !important;
+      filter: blur(8px) brightness(1.4) !important;
+      pointer-events: none !important;
+    }
+
+    .counter-glitch {
+      color: #f43f5e !important;
+      text-shadow: -3px 0 #38bdf8, 3px 0 #fbbf24;
+      transform: scale(1.16);
+    }
+
+    /* Plot Twist Unveiling Overlay (ALWAYS pointer-events: none) */
+    #twist-reveal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none !important;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #twist-reveal-overlay.visible { opacity: 1; }
+
+    /* ============================================================
+       GLASSMORPHIC HUD & INTERACTIVE CONTROLS
+       ============================================================ */
+    .glass-panel {
+      background: rgba(6, 10, 20, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-pill {
+      background: rgba(8, 13, 26, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .glass-pill:hover {
+      background: rgba(18, 28, 52, 0.84);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .text-glow-soft {
+      text-shadow: 0 2px 24px rgba(5, 7, 14, 0.96), 0 1px 6px rgba(5, 7, 14, 0.92);
+    }
+
+    /* Cinema Range Sliders */
+    input[type="range"].cinema-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].cinema-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.72);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].cinema-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    input[type="range"].cinema-slider.gold-thumb::-webkit-slider-thumb {
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.78);
+    }
+
+    input[type="range"].cinema-slider.rose-thumb::-webkit-slider-thumb {
+      border-color: #f43f5e;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.78);
+    }
+
+    /* Top HUD Volume Slider */
+    input[type="range"].vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 66px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1.5px solid #38bdf8;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       ACT 6 DUAL-VIEWPORT SPLIT DIVIDER
+       ============================================================ */
+    #split-divider-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #split-divider-layer.active { opacity: 1; }
+
+    #split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(148,163,184,0.2) 0%, rgba(255,255,255,0.92) 50%, rgba(251,191,36,0.35) 100%);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    #split-divider-layer.active #split-line {
+      pointer-events: auto;
+      cursor: ew-resize;
+    }
+
+    #split-hit-area {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -28px;
+      width: 58px;
+      cursor: ew-resize;
+    }
+
+    #split-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(6, 10, 20, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.35), 0 0 18px rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    #split-line:hover #split-handle,
+    #split-line.dragging #split-handle {
+      transform: translate(-50%, -50%) scale(1.12);
+      border-color: #fbbf24;
+    }
+
+    /* Act 7 Illuminate Pulse Button */
+    @keyframes pulseHalo {
+      0%, 100% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.34), inset 0 0 14px rgba(251, 191, 36, 0.14); }
+      50%      { box-shadow: 0 0 42px rgba(251, 191, 36, 0.65), inset 0 0 22px rgba(251, 191, 36, 0.25); }
+    }
+
+    .btn-ignite {
+      animation: pulseHalo 3s ease-in-out infinite;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .btn-ignite:active { transform: scale(0.95); }
+
+    /* Bottom Timeline Dots */
+    .timeline-node {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 5px;
+      cursor: pointer;
+    }
+
+    .timeline-node .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.26s ease;
+    }
+
+    .timeline-node:hover .dot {
+      background: rgba(255, 255, 255, 0.85);
+      transform: scale(1.35);
+    }
+
+    .timeline-node.active .dot {
+      width: 22px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+
+    .timeline-node .tooltip {
+      position: absolute;
+      bottom: 100%;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(5, 8, 18, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+
+    .timeline-node:hover .tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Speaker Notes Drawer */
+    #notes-drawer {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+      pointer-events: auto;
+    }
+
+    #notes-drawer.closed {
+      transform: translateX(24px);
+      opacity: 0;
+      pointer-events: none !important;
+    }
+
+    .fade-swap {
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-swap.hidden-state {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none !important;
+    }
+
+    .thin-scroll::-webkit-scrollbar { width: 4px; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       1. FULLSCREEN THREE.JS WEBGL CANVAS (pointer-events: auto)
+       ============================================================ -->
+  <canvas id="webgl-canvas" aria-label="Interactive 3D Stage"></canvas>
+
+  <!-- ============================================================
+       2. ACT 6 LIVE SPLIT-SCREEN DIVIDER (wrapper pointer-events: none)
+       ============================================================ -->
+  <div id="split-divider-layer">
+    <div id="split-label-left" class="fixed top-16 sm:top-20 left-5 sm:left-8 pointer-events-none transition-opacity duration-200">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/75 border border-slate-500/35 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="txt-split-left" class="text-xs font-medium tracking-wide text-slate-300">自动驾驶 · Autopilot</span>
+      </div>
+    </div>
+    <div id="split-label-right" class="fixed top-16 sm:top-20 right-5 sm:right-8 pointer-events-none transition-opacity duration-200 text-right">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/65 border border-amber-400/40 backdrop-blur-md">
+        <span id="txt-split-right" class="text-xs font-medium tracking-wide text-amber-200">清醒在场 · Presence</span>
+        <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+      </div>
+    </div>
+
+    <div id="split-line" class="ui-interactive">
+      <div id="split-hit-area"></div>
+      <div id="split-handle" title="左右拖动对比 / Drag to compare">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8 7 3 12 8 17"></polyline>
+          <polyline points="16 7 21 12 16 17"></polyline>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       3. ACT 0A & 0B: STERILE CORPORATE POWERPOINT DECK
+       ============================================================ -->
+  <div id="ppt-stage">
+    <div id="ppt-window">
+      <!-- Corporate Blue Window Header -->
+      <div class="ppt-chrome">
+        <div class="flex items-center gap-2.5 truncate">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-white/15 font-bold text-[11px]">P</span>
+          <span id="ppt-filename" class="truncate font-medium">2026_Q4_高效时间管理与生产力提升_培训课件.pptx</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-3 text-white/80 text-[11px]">
+          <span id="ppt-saved-tag">已自动保存</span>
+          <div class="flex items-center gap-2 ml-2 opacity-75">
+            <span>—</span><span>▢</span><span>✕</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fake Office Ribbon -->
+      <div class="ppt-ribbon">
+        <span id="ppt-tab-file">文件</span>
+        <span id="ppt-tab-home" class="active-tab">开始</span>
+        <span id="ppt-tab-insert">插入</span>
+        <span id="ppt-tab-design">设计</span>
+        <span id="ppt-tab-trans">切换</span>
+        <span id="ppt-tab-anim">动画</span>
+        <span id="ppt-tab-show">幻灯片放映</span>
+      </div>
+
+      <!-- Slide Workspace -->
+      <div class="ppt-workspace">
+        <div id="ppt-slide-card" class="ppt-slide-card ui-interactive" title="点击任意处进入下一页 / Click to advance">
+          <!-- Glowing Fracture Cracks SVG (pointer-events: none) -->
+          <svg id="ppt-crack-svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+            <defs>
+              <filter id="crackGlow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#crackGlow)" fill="none" stroke-linecap="round">
+              <path class="crack-path" d="M 760 440 L 620 355 L 495 278 L 370 230 L 210 120 L 75 20" stroke="#f43f5e" stroke-width="3.2"/>
+              <path class="crack-path" d="M 495 278 L 595 170 L 775 48" stroke="#38bdf8" stroke-width="2.4"/>
+              <path class="crack-path" d="M 495 278 L 430 415 L 325 538" stroke="#38bdf8" stroke-width="2.6"/>
+              <path class="crack-path" d="M 370 230 L 220 295 L 25 370" stroke="#fbbf24" stroke-width="2.2"/>
+              <path class="crack-path" d="M 620 355 L 820 270 L 955 215" stroke="#fbbf24" stroke-width="2.2"/>
+              <path class="crack-path" d="M 210 120 L 315 30 L 365 0" stroke="#38bdf8" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <!-- STEP 0 (ACT 0A): BORING CORPORATE COVER -->
+          <div id="ppt-slide-0" class="flex-1 flex flex-col justify-between h-full">
+            <div class="ppt-blue-header px-7 sm:px-9 py-4 flex items-center justify-between">
+              <div>
+                <div id="ppt0-dept-top" class="text-[11px] tracking-widest uppercase opacity-75 mb-0.5">企业效能培训 · 2026 Q4</div>
+                <h1 id="ppt0-title" class="text-lg sm:text-2xl font-bold tracking-tight">高效时间管理与生产力提升 (Q4 培训)</h1>
+              </div>
+              <span class="hidden sm:inline text-xs opacity-75 font-mono-num">INTERNAL</span>
+            </div>
+
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-5 px-7 sm:px-10 py-6 items-center">
+              <!-- Cliché Corporate Pie Chart -->
+              <div class="md:col-span-5 flex flex-col items-center justify-center">
+                <svg viewBox="0 0 220 220" class="w-36 h-36 sm:w-48 sm:h-48">
+                  <path d="M 110 110 L 110 16 A 94 94 0 0 1 191.4 157 Z" fill="#1b4f8a" stroke="#ffffff" stroke-width="2.5"/>
+                  <path d="M 110 110 L 191.4 157 A 94 94 0 0 1 28.6 157 Z" fill="#4f81bd" stroke="#ffffff" stroke-width="2.5"/>
+                  <path d="M 110 110 L 28.6 157 A 94 94 0 0 1 110 16 Z" fill="#95b3d7" stroke="#ffffff" stroke-width="2.5"/>
+                  <text id="pie-lbl-sleep" x="152" y="96" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">8h 睡眠</text>
+                  <text id="pie-lbl-work" x="110" y="168" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">8h 工作</text>
+                  <text id="pie-lbl-life" x="68" y="96" fill="#1e293b" font-size="11" font-weight="600" text-anchor="middle">8h 生活</text>
+                </svg>
+                <p id="ppt0-pie-caption" class="text-[11px] text-slate-500 mt-2">图 1.1 标准每日时间配比模型 (33.3% × 3)</p>
+              </div>
+
+              <!-- Boring Corporate Bullet Points -->
+              <div class="md:col-span-7 space-y-3.5">
+                <div class="text-xs font-semibold uppercase tracking-wider text-[#1b4f8a]" id="ppt0-agenda-hdr">核心培训大纲</div>
+                <div class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-sm bg-[#1b4f8a] mt-2 shrink-0"></span>
+                  <p id="ppt0-b1" class="text-sm sm:text-base text-slate-700 leading-relaxed">严格执行四象限法则，优先处理「重要且紧急」的核心 KPI 事项。</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-sm bg-[#1b4f8a] mt-2 shrink-0"></span>
+                  <p id="ppt0-b2" class="text-sm sm:text-base text-slate-700 leading-relaxed">以 15 分钟为单位切分日程表，最大限度消除碎片时间损耗。</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-sm bg-[#1b4f8a] mt-2 shrink-0"></span>
+                  <p id="ppt0-b3" class="text-sm sm:text-base text-slate-700 leading-relaxed">复盘每日投入产出比，确保 Q4 团队交付效能稳步提升。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-7 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+              <span id="ppt0-hint" class="text-xs text-slate-500">点击幻灯片或右侧按钮继续 · 1 / 2</span>
+              <button type="button" id="btn-ppt0-next" class="ui-interactive px-4 py-1.5 rounded-md bg-[#1b4f8a] hover:bg-[#153e6e] text-white text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
+                下一页 / Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 1 (ACT 0B): BORING SLIDE 2 WITH 86,400 CLOCK (PLOT TWIST) -->
+          <div id="ppt-slide-1" class="hidden flex-1 flex-col justify-between h-full">
+            <div class="ppt-blue-header px-7 sm:px-9 py-4 flex items-center justify-between">
+              <h2 id="ppt1-title" class="text-lg sm:text-2xl font-bold tracking-tight">二、绝对公平的 86,400 秒配额</h2>
+              <span class="text-xs opacity-75 hidden sm:inline font-mono-num">MODULE 02</span>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center justify-center px-7 sm:px-12 py-5 text-center">
+              <p id="ppt1-lead" class="text-sm sm:text-lg text-slate-600 max-w-xl mb-6 leading-relaxed">
+                每天清晨，时间银行都会向每个人的账户精准存入 86,400 秒。用完即清零，从不透支，也绝无例外。
+              </p>
+
+              <!-- Sterile Digital Quota Counter -->
+              <div class="w-full max-w-md bg-slate-50 border border-slate-200 rounded-lg px-6 py-5 shadow-inner mb-5">
+                <div id="ppt1-counter-label" class="text-[11px] uppercase tracking-widest text-slate-500 mb-1.5">每日标准时间配额</div>
+                <div class="flex items-baseline justify-center gap-2 font-mono-num">
+                  <span id="ppt-digital-counter" class="text-4xl sm:text-5xl font-bold text-[#1b4f8a] transition-transform duration-150 inline-block">86,400</span>
+                  <span class="text-sm text-slate-400">s / day</span>
+                </div>
+              </div>
+
+              <p id="ppt1-sub" class="text-xs sm:text-sm text-slate-500">
+                点击下方按钮，继续阅读《Q4 番茄工作法实操指南》→
+              </p>
+            </div>
+
+            <div class="px-7 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+              <span id="ppt1-hint" class="text-xs text-slate-500">点击幻灯片或按钮继续 · 2 / 2</span>
+              <button type="button" id="btn-ppt1-next" class="ui-interactive px-4 py-1.5 rounded-md bg-[#1b4f8a] hover:bg-[#153e6e] text-white text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
+                下一页 / Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       4. PLOT TWIST TITLE UNVEIL OVERLAY (pointer-events: none)
+       ============================================================ -->
+  <div id="twist-reveal-overlay">
+    <div class="max-w-2xl">
+      <div class="font-mono-num text-rose-400 text-xs sm:text-sm tracking-[0.34em] uppercase mb-3">
+        OVERFLOW // 86,401 s
+      </div>
+      <h2 id="twist-reveal-title" class="text-3xl sm:text-5xl md:text-6xl font-light tracking-tight text-white mb-4 text-glow-soft">
+        第 86,401 秒
+      </h2>
+      <p id="twist-reveal-sub" class="text-sm sm:text-lg text-slate-300 font-light tracking-wide text-glow-soft">
+        我们以为自己在管理时间，却从未真正看清过一秒钟的模样。
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       5. GLOBAL TOP HUD (wrapper pointer-events: none)
+       ============================================================ -->
+  <header id="global-topbar" class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Top-Left Act Indicator (non-blocking) -->
+    <div id="top-act-badge" class="opacity-0 transition-opacity duration-500 flex items-center gap-2.5 pointer-events-none">
+      <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
+      <span id="hud-act-code" class="font-mono-num text-[11px] tracking-[0.22em] uppercase text-sky-300/90">ACT 01</span>
+      <span class="text-white/25">/</span>
+      <span id="hud-act-name" class="text-xs sm:text-sm font-medium text-slate-100 tracking-wide">一秒的尺度</span>
+    </div>
+
+    <!-- Top-Right Interactive Controls (pointer-events: auto) -->
+    <div class="flex items-center gap-2 pointer-events-none">
+      <!-- Bilingual Toggle -->
+      <button type="button" id="btn-lang" class="ui-interactive pointer-events-auto glass-pill px-3 py-1.5 rounded-full text-xs font-medium text-slate-100 flex items-center gap-1.5 cursor-pointer" title="切换语言 / Switch Language">
+        <span id="lang-zh-span" class="text-sky-300 font-semibold">中文</span>
+        <span class="text-white/30">/</span>
+        <span id="lang-en-span" class="text-slate-400">EN</span>
+      </button>
+
+      <!-- Audio Mute + Real-Time Volume Slider -->
+      <div class="ui-interactive pointer-events-auto glass-pill px-2.5 py-1.5 rounded-full flex items-center gap-2">
+        <button type="button" id="btn-audio" class="text-slate-100 hover:text-sky-300 transition flex items-center justify-center cursor-pointer" title="静音 / Mute (M)">
+          <svg id="icon-audio-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-audio-off" class="hidden text-rose-400" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <input id="slider-volume" type="range" min="0" max="100" value="45" class="vol-slider hidden sm:block" aria-label="Volume" />
+        <span id="val-volume" class="hidden md:inline font-mono-num text-[10px] text-slate-300 w-7 text-right">45%</span>
+      </div>
+
+      <!-- Speaker Notes Toggle -->
+      <button type="button" id="btn-notes" class="ui-interactive pointer-events-auto glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-100 cursor-pointer" title="演讲者备注 / Speaker Notes (N)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       6. NARRATIVE TEXT OVERLAY (ACTS 1–6, ALWAYS pointer-events: none)
+       ============================================================ -->
+  <section id="narrative-box" class="fixed top-14 sm:top-16 left-5 sm:left-8 z-25 max-w-xs sm:max-w-md pointer-events-none fade-swap hidden-state">
+    <h1 id="scene-title" class="text-2xl sm:text-4xl font-semibold tracking-tight text-white mb-2 text-glow-soft"></h1>
+    <p id="scene-desc" class="text-xs sm:text-sm md:text-[15px] leading-relaxed text-slate-200/90 font-light text-glow-soft"></p>
+  </section>
+
+  <!-- ============================================================
+       7. ACT 7 FINALE OVERLAY (wrapper pointer-events: none; button auto)
+       ============================================================ -->
+  <section id="finale-overlay" class="fixed inset-0 z-25 flex flex-col items-center justify-center px-6 text-center pointer-events-none fade-swap hidden-state">
+    <div class="max-w-xl w-full flex flex-col items-center pointer-events-none">
+      <div id="finale-kicker" class="font-mono-num text-[11px] sm:text-xs tracking-[0.32em] uppercase text-amber-300/85 mb-3">
+        第 86,401 秒 · 此刻
+      </div>
+
+      <div id="finale-clock" class="font-mono-num text-4xl sm:text-6xl md:text-7xl font-light tracking-tight text-white text-glow-soft mb-2">
+        00:00:00.000
+      </div>
+
+      <div id="finale-elapsed" class="font-mono-num text-xs sm:text-sm text-slate-300/85 mb-6">
+        今天已流逝 0 / 86,400 秒
+      </div>
+
+      <p id="finale-copy" class="text-sm sm:text-base md:text-lg text-slate-200/95 font-light leading-relaxed max-w-lg mb-8 text-glow-soft">
+        宇宙已运行 138 亿年。你停留在这里的这几分钟，永远不会重演第二次。拖拽旋转星空，或点击按钮与星幕任意位置，点亮属于你的这一秒。
+      </p>
+
+      <div class="ui-interactive pointer-events-auto flex flex-col items-center gap-3.5">
+        <button type="button" id="btn-ignite" class="btn-ignite px-8 py-3.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/60 text-amber-100 font-medium tracking-wide text-sm sm:text-base flex items-center gap-2.5 cursor-pointer backdrop-blur-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_12px_#fbbf24]"></span>
+          <span id="txt-btn-ignite">点亮这一秒</span>
+        </button>
+
+        <div class="flex items-center gap-5 text-xs text-slate-400">
+          <span id="ignite-counter-text" class="font-mono-num text-amber-200/90">已点亮 0 次</span>
+          <span class="text-white/20">·</span>
+          <button type="button" id="btn-replay" class="hover:text-white transition-colors underline underline-offset-4 cursor-pointer">
+            重看旅程
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. PER-SCENE INTERACTIVE CONTROLS DOCK (wrapper pointer-events: none)
+       ============================================================ -->
+  <div id="controls-dock" class="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-xl pointer-events-none fade-swap hidden-state">
+
+    <!-- ACT 1 CONTROLS: Logarithmic Time Scale (1 ns -> 80 ms -> 1.000 s) -->
+    <div id="ctrl-act1" class="hidden ui-interactive glass-panel rounded-2xl p-4 pointer-events-auto">
+      <div class="flex items-center justify-between mb-1.5">
+        <span id="lbl-act1-scale" class="text-xs font-medium text-slate-300">对数时间尺度</span>
+        <span id="val-act1-scale" class="font-mono-num text-xs sm:text-sm font-semibold text-sky-300">80.0 ms</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mb-3 text-[11px] font-mono-num bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+        <div>
+          <span id="lbl-act1-photon" class="text-slate-400 block text-[10px]">光行进距离</span>
+          <span id="val-act1-photon" class="text-amber-200">24,000 km</span>
+        </div>
+        <div class="text-right">
+          <span id="lbl-act1-earth" class="text-slate-400 block text-[10px]">地球公转位移</span>
+          <span id="val-act1-earth" class="text-sky-200">2.38 km</span>
+        </div>
+      </div>
+
+      <input id="slider-act1" type="range" min="0" max="100" step="0.2" value="87.8" class="cinema-slider mb-3" />
+
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <button type="button" data-val="0"    class="act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">1 ns</button>
+        <button type="button" data-val="33.3" class="act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">1 μs</button>
+        <button type="button" data-val="87.8" class="act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-sky-500/25 border border-sky-400/55 text-sky-100 cursor-pointer transition">80 ms</button>
+        <button type="button" data-val="100"  class="act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">1.000 s</button>
+      </div>
+      <div id="desc-act1-landmark" class="mt-2 text-[11px] sm:text-xs text-amber-200/90 text-center">
+        人类意识神经延迟：大脑拼合现实需要 80 毫秒
+      </div>
+    </div>
+
+    <!-- ACT 2 CONTROLS: 5,000 Weeks Age Slider + 4 Subtraction Pills -->
+    <div id="ctrl-act2" class="hidden ui-interactive glass-panel rounded-2xl p-4 pointer-events-auto">
+      <div class="flex items-center justify-between mb-2">
+        <span id="lbl-act2-free" class="text-xs font-medium text-slate-300">余生真正自由清醒的时间</span>
+        <span id="val-act2-free" class="font-mono-num text-xs sm:text-sm font-semibold text-amber-300">3,600 周 (72%)</span>
+      </div>
+      <!-- Age Slider (0 - 100) -->
+      <div class="flex items-center gap-3 mb-3">
+        <span id="lbl-act2-age" class="text-[11px] text-slate-400 whitespace-nowrap">当前年龄</span>
+        <input id="slider-act2-age" type="range" min="0" max="100" step="1" value="28" class="cinema-slider gold-thumb flex-1" />
+        <span id="val-act2-age" class="font-mono-num text-xs text-sky-200 w-14 text-right whitespace-nowrap">28 岁</span>
+      </div>
+      <!-- 4 Independent Deduction Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-cat="sleep" class="act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 pill-dot"></span>
+          <span class="pill-text">睡眠 -33%</span>
+        </button>
+        <button type="button" data-cat="work" class="act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 pill-dot"></span>
+          <span class="pill-text">工作 -20%</span>
+        </button>
+        <button type="button" data-cat="chores" class="act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 pill-dot"></span>
+          <span class="pill-text">琐事 -15%</span>
+        </button>
+        <button type="button" data-cat="screen" class="act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 pill-dot"></span>
+          <span class="pill-text">刷屏 -12%</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACT 3 CONTROLS: Linear vs Logarithmic Subjective Time -->
+    <div id="ctrl-act3" class="hidden ui-interactive glass-panel rounded-2xl p-3 pointer-events-auto max-w-md mx-auto">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-act3-linear" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-white transition cursor-pointer">
+          线性物理时间
+        </button>
+        <button type="button" id="btn-act3-log" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 transition cursor-pointer">
+          对数主观记忆
+        </button>
+      </div>
+      <div id="act3-midpoint-hint" class="mt-2 text-[11px] text-center text-amber-300/90 font-mono-num">
+        物理中点 · 40 岁（每一年等距排列）
+      </div>
+    </div>
+
+    <!-- ACT 4 CONTROLS: 13.8B Deep-Time Spiral Epoch Jumps + Depth Slider -->
+    <div id="ctrl-act4" class="hidden ui-interactive glass-panel rounded-2xl p-3.5 pointer-events-auto">
+      <div id="act4-epoch-caption" class="text-xs text-sky-200/95 text-center mb-2 min-h-[18px]">
+        138 亿年前：奇点暴胀，时间与空间同时诞生
+      </div>
+      <input id="slider-act4-depth" type="range" min="0" max="100" step="0.5" value="0" class="cinema-slider gold-thumb mb-3" />
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button type="button" data-depth="0"   data-epoch="0" class="epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-amber-400/20 border border-amber-400/55 text-amber-200 cursor-pointer transition">大爆炸 138亿年</button>
+        <button type="button" data-depth="42"  data-epoch="1" class="epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">地球诞生 45亿年</button>
+        <button type="button" data-depth="84"  data-epoch="2" class="epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">人类出现 30万年</button>
+        <button type="button" data-depth="100" data-epoch="3" class="epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition">此刻 1秒</button>
+      </div>
+    </div>
+
+    <!-- ACT 5 CONTROLS: Octahedron Entropy Scrubber + Shatter + Rewind -->
+    <div id="ctrl-act5" class="hidden ui-interactive glass-panel rounded-2xl p-4 pointer-events-auto">
+      <div class="flex items-center justify-between mb-2 text-xs">
+        <span id="lbl-act5-order" class="text-sky-300">0% 晶体秩序</span>
+        <span id="val-act5-entropy" class="font-mono-num text-white font-semibold">0%</span>
+        <span id="lbl-act5-chaos" class="text-rose-300">100% 混沌星尘</span>
+      </div>
+      <input id="slider-act5-entropy" type="range" min="0" max="100" step="0.5" value="0" class="cinema-slider rose-thumb mb-3" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btn-act5-shatter" class="py-2 px-3 rounded-xl text-xs font-medium bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-rose-100 transition cursor-pointer">
+          击碎晶体
+        </button>
+        <button type="button" id="btn-act5-rewind" class="py-2 px-3 rounded-xl text-xs font-medium bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-100 transition cursor-pointer">
+          时光倒流
+        </button>
+      </div>
+    </div>
+
+    <!-- ACT 6 CONTROLS: Subtle Drag Hint -->
+    <div id="ctrl-act6" class="hidden text-center pointer-events-none">
+      <span id="txt-act6-drag-hint" class="inline-block glass-pill px-4 py-1.5 rounded-full text-xs text-slate-200/90">
+        ← 在画面任意处左右拖拽，或拖动中线对比两种活法 →
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       9. SPEAKER NOTES DRAWER (Hotkey 'N', pointer-events: none when closed)
+       ============================================================ -->
+  <aside id="notes-drawer" class="closed ui-interactive fixed bottom-24 right-4 sm:right-6 z-45 w-[calc(100%-32px)] sm:w-80 max-h-64 glass-panel rounded-2xl p-4 flex flex-col">
+    <div class="flex items-center justify-between mb-2 pb-2 border-b border-white/10">
+      <span id="notes-header-title" class="text-[11px] font-mono-num tracking-widest uppercase text-sky-300">演讲者备注 · NOTES (N)</span>
+      <button type="button" id="btn-close-notes" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 cursor-pointer">✕</button>
+    </div>
+    <p id="notes-body" class="text-xs leading-relaxed text-slate-200/90 overflow-y-auto thin-scroll pr-1"></p>
+  </aside>
+
+  <!-- ============================================================
+       10. BOTTOM NAVIGATION BAR: HINT + PREV / 9-CHAPTER TIMELINE / NEXT
+           (Outer wrapper pointer-events: none; inner pill pointer-events: auto)
+       ============================================================ -->
+  <footer id="bottom-nav-bar" class="fixed bottom-2.5 left-0 right-0 z-40 flex flex-col items-center gap-1.5 px-3 pointer-events-none">
+    <!-- Subtle Interactive Controls Hint -->
+    <div id="mouse-hint-pill" class="opacity-0 transition-opacity duration-500 text-[10px] sm:text-[11px] text-slate-400/90 tracking-wide pointer-events-none text-glow-soft">
+      鼠标拖拽旋转视角 · 滚轮缩放 · 方向键/按钮翻页
+    </div>
+
+    <!-- Unified Compact Bottom Pill: Prev + 9 Dots + Next -->
+    <div class="ui-interactive pointer-events-auto glass-pill px-2 py-1 rounded-full flex items-center gap-1 sm:gap-1.5">
+      <button type="button" id="btn-prev" class="px-2.5 py-1 rounded-full text-xs text-slate-200 hover:text-white hover:bg-white/10 transition flex items-center gap-1 cursor-pointer" aria-label="Previous">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span id="txt-btn-prev" class="hidden sm:inline text-[11px]">上一幕</span>
+      </button>
+
+      <nav id="chapter-timeline" class="flex items-center gap-0.5 sm:gap-1 px-1" aria-label="Chapter Timeline"></nav>
+
+      <button type="button" id="btn-next" class="px-2.5 py-1 rounded-full text-xs text-slate-200 hover:text-white hover:bg-white/10 transition flex items-center gap-1 cursor-pointer" aria-label="Next">
+        <span id="txt-btn-next" class="hidden sm:inline text-[11px]">下一幕</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MAIN APPLICATION SCRIPT
+       ============================================================ -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       1. BILINGUAL DICTIONARY (简体中文 / EN)
+       ============================================================ */
+    const I18N = {
+      zh: {
+        pptFilename: '2026_Q4_高效时间管理与生产力提升_培训课件.pptx',
+        pptSaved: '已自动保存',
+        pptTabs: ['文件', '开始', '插入', '设计', '切换', '动画', '幻灯片放映'],
+        ppt0Dept: '企业效能培训 · 2026 Q4',
+        ppt0Title: '高效时间管理与生产力提升 (Q4 培训)',
+        pieSleep: '8h 睡眠',
+        pieWork: '8h 工作',
+        pieLife: '8h 生活',
+        ppt0PieCap: '图 1.1 标准每日时间配比模型 (33.3% × 3)',
+        ppt0AgendaHdr: '核心培训大纲',
+        ppt0Bullets: [
+          '严格执行四象限法则，优先处理「重要且紧急」的核心 KPI 事项。',
+          '以 15 分钟为单位切分日程表，最大限度消除碎片时间损耗。',
+          '复盘每日投入产出比，确保 Q4 团队交付效能稳步提升。'
+        ],
+        ppt0Hint: '点击幻灯片或右侧按钮继续 · 1 / 2',
+        pptBtnNext: '下一页 / Next →',
+
+        ppt1Title: '二、绝对公平的 86,400 秒配额',
+        ppt1Lead: '每天清晨，时间银行都会向每个人的账户精准存入 86,400 秒。用完即清零，从不透支，也绝无例外。',
+        ppt1CounterLbl: '每日标准时间配额',
+        ppt1Sub: '点击下方按钮，继续阅读《Q4 番茄工作法实操指南》→',
+        ppt1Hint: '点击幻灯片或按钮继续 · 2 / 2',
+
+        twistTitle: '第 86,401 秒',
+        twistSub: '我们以为自己在管理时间，却从未真正看清过一秒钟的模样。',
+        notesHeader: '演讲者备注 · NOTES (N)',
+        mouseHint: '鼠标拖拽旋转视角 · 滚轮缩放 · 方向键/按钮翻页',
+        mouseHintSplit: '在画面任意处左右拖拽对比 · 方向键/按钮翻页',
+        btnPrev: '上一幕',
+        btnNext: '下一幕',
+
+        chapters: [
+          {
+            code: '0A', name: '高效时间管理', title: '', desc: '',
+            note: '刻意呈现平淡克制的企业白蓝风培训 PPT，完全静音营造日常职场汇报的预期。点击页面任意位置、右下按钮或按空格键即可推进。'
+          },
+          {
+            code: '0B', name: '86,400 秒配额', title: '', desc: '',
+            note: '看似常规的 86,400 秒配额页面。点击「下一页」的瞬间将触发 86,401 故障、玻璃裂纹与 3D 碎裂，直接坠入深空时间宇宙。'
+          },
+          {
+            code: 'ACT 01', name: '一秒的尺度',
+            title: '一秒的尺度',
+            desc: '在 1 纳秒里，光仅前进 30 厘米；在 80 毫秒里，大脑才刚刚把感官拼合成「现在」；而在完整的 1 秒里，地球已载着你飞驰近 30 公里。',
+            note: '自由拖拽旋转 3D 光波核心，或滚动鼠标缩放。拖动对数滑块（1 ns → 80 ms → 1.000 s），同步观看光行进距离与地球公转位移。'
+          },
+          {
+            code: 'ACT 02', name: '五千周',
+            title: '五千周',
+            desc: '这 5,000 个悬浮方块，是人类约 100 年的全部生命。划出你已度过的岁数，再逐一减去睡眠、工作、琐事与刷屏，看看余生真正自由的金色时间还剩多少。',
+            note: '移动鼠标悬停在方块阵上可感应脉动，拖拽旋转与缩放视角。调节年龄滑块（0–100岁）并勾选四项日常消耗胶囊，直观体会余生自由时间的稀缺。'
+          },
+          {
+            code: 'ACT 03', name: '折叠的记忆',
+            title: '折叠的记忆',
+            desc: '为什么 8 岁那年的夏天长得像一个世纪，而去年一眨眼就结束了？在对数主观记忆里，童年的拱门无比宽阔，而晚年的十年急速折叠。',
+            note: '可拖拽环视 80 道发光岁月拱门。切换「线性物理时间」与「对数主观记忆」，观察人生的心理中点如何从 40 岁猛然前移至 18 岁。'
+          },
+          {
+            code: 'ACT 04', name: '宇宙深时',
+            title: '宇宙深时',
+            desc: '把人类的一生放进 138 亿年的星辰螺旋塔。从奇点大爆炸攀升至塔尖，整部人类文明与你此刻的一秒，只是光锥顶端微不可察的一缕闪光。',
+            note: '拖拽自由环绕 138 亿年螺旋星塔，点击纪元跃迁按钮（大爆炸 / 地球诞生 / 人类出现 / 此刻 1 秒）或拖动深时滑块沿塔身垂直穿梭。'
+          },
+          {
+            code: 'ACT 05', name: '熵增与倒流',
+            title: '熵增与倒流',
+            desc: '热力学第二定律赋予时间不可逆的箭头：完美晶体终将瓦解为漂浮星尘。直接点击晶体将其击碎，或亲手拨动时光倒流。',
+            note: '拖拽观察 1,600 枚八面体晶体。直接单击晶体或点击「击碎晶体」触发爆裂，随后使用熵增滑块或「时光倒流」将其拉回有序。'
+          },
+          {
+            code: 'ACT 06', name: '两种活法',
+            title: '两种活法',
+            desc: '完全相同的物理一秒。左侧是沿轨道机械滑行的冷灰线框隧道；右侧是流动着极光与金色星座的清醒在场。左右拖拽屏幕实时对比。',
+            note: '通过 WebGL 原生双视口剪裁（Scissor Test）同步渲染两个独立 3D 世界。在画布任意位置左右拖动，或拖住中央手柄无缝切换。'
+          },
+          {
+            code: 'ACT 07', name: '第 86,401 秒',
+            title: '第 86,401 秒',
+            desc: '宇宙已运行 138 亿年。你停留在这里的这几分钟，永远不会重演第二次。拖拽旋转星空，或点击按钮与星幕任意处，点亮属于你的这一秒。',
+            note: '回到此刻精准到毫秒的真实时钟。拖拽可旋转金色星环，单击星空任意位置或点击「点亮这一秒」都会绽放 3D 星涟并响起毛毡钢琴和弦。'
+          }
+        ],
+
+        act1ScaleLbl: '对数时间尺度',
+        act1PhotonLbl: '光行进距离',
+        act1EarthLbl: '地球公转位移',
+        act1Readouts: {
+          ns: '量子与芯片尺度：1 纳秒内光仅走过一把直尺的长度（30 厘米）',
+          us: '微秒尺度：高速快门凝固瞬间，声波在空气中几乎静止',
+          ms80: '人类意识神经延迟：大脑拼合现实需要 80 毫秒，你永远活在过去',
+          sec1: '宏观一秒：地球载着你飞驰 29.8 公里，光可绕地球赤道 7.5 圈'
+        },
+
+        act2FreeLbl: '余生真正自由清醒的时间',
+        act2AgeLbl: '当前年龄',
+        act2AgeVal: (a) => `${a} 岁`,
+        act2FreeVal: (w, pct) => `${w.toLocaleString()} 周 (${pct}%)`,
+        act2Pills: { sleep: '睡眠 -33%', work: '工作 -20%', chores: '琐事 -15%', screen: '刷屏 -12%' },
+
+        act3Linear: '线性物理时间',
+        act3Log: '对数主观记忆',
+        act3HintLinear: '物理中点 · 40 岁（每一年等距向远方延伸）',
+        act3HintLog: '主观中点 · 18 岁（童年宽阔，后 40 年急剧压缩折叠）',
+
+        act4Pills: ['大爆炸 138亿年', '地球诞生 45亿年', '人类出现 30万年', '此刻 1秒'],
+        act4Captions: [
+          '138 亿年前：奇点暴胀，时间、空间与宇宙星火同时诞生',
+          '45 亿年前：原始星云坍缩吸积，炽热的年轻地球成形',
+          '30 万年前：智人在非洲草原仰望星空，语言与火种点亮黑夜',
+          '此刻 1 秒：站在 138 亿年星塔的绝对塔尖，你正在呼吸这一瞬'
+        ],
+
+        act5Order: '0% 晶体秩序',
+        act5Chaos: '100% 混沌星尘',
+        act5Shatter: '击碎晶体',
+        act5Rewind: '时光倒流',
+
+        splitLeft: '自动驾驶 · Autopilot',
+        splitRight: '清醒在场 · Presence',
+        act6Hint: '← 在画面任意处左右拖拽，或拖动中线对比两种活法 →',
+
+        finaleKicker: '第 86,401 秒 · 此刻',
+        finaleElapsed: (s) => `今天已流逝 ${s.toLocaleString()} / 86,400 秒`,
+        finaleCopy: '宇宙已运行 138 亿年。你停留在这里的这几分钟，永远不会重演第二次。拖拽旋转星空，或点击按钮与星幕任意位置，点亮属于你的这一秒。',
+        btnIgnite: '点亮这一秒',
+        igniteCount: (n) => `已点亮 ${n} 次`,
+        btnReplay: '重看旅程'
+      },
+
+      en: {
+        pptFilename: '2026_Q4_Time_Management_Productivity_Training.pptx',
+        pptSaved: 'Auto-saved',
+        pptTabs: ['File', 'Home', 'Insert', 'Design', 'Transitions', 'Animations', 'Slide Show'],
+        ppt0Dept: 'CORPORATE PRODUCTIVITY SERIES · 2026 Q4',
+        ppt0Title: 'Effective Time Management & Productivity (Q4)',
+        pieSleep: '8h Sleep',
+        pieWork: '8h Work',
+        pieLife: '8h Life',
+        ppt0PieCap: 'Fig 1.1 Standard Daily Time Allocation (33.3% × 3)',
+        ppt0AgendaHdr: 'Training Agenda',
+        ppt0Bullets: [
+          'Apply the 4-quadrant matrix to prioritize Urgent & Important KPI deliverables.',
+          'Time-block your calendar into 15-minute intervals to eliminate idle leakage.',
+          'Review daily ROI metrics to maintain steady Q4 departmental throughput.'
+        ],
+        ppt0Hint: 'Click slide or button to advance · 1 / 2',
+        pptBtnNext: 'Next Slide →',
+
+        ppt1Title: '2. Your Fair 86,400-Second Quota',
+        ppt1Lead: 'Every morning, the bank of time credits exactly 86,400 seconds into your account. No rollovers, no overdrafts, and no exceptions.',
+        ppt1CounterLbl: 'Daily Standard Time Quota',
+        ppt1Sub: 'Click below to proceed to Q4 Pomodoro Execution Guidelines →',
+        ppt1Hint: 'Click slide or button to advance · 2 / 2',
+
+        twistTitle: 'The 86,401st Second',
+        twistSub: 'We think we manage time—yet we have never truly seen what a single second holds.',
+        notesHeader: 'SPEAKER NOTES (N)',
+        mouseHint: 'Drag to orbit · Scroll to zoom · Arrows / buttons to navigate',
+        mouseHintSplit: 'Drag horizontally anywhere to compare · Arrows / buttons to navigate',
+        btnPrev: 'Prev',
+        btnNext: 'Next',
+
+        chapters: [
+          {
+            code: '0A', name: 'Time Management', title: '', desc: '',
+            note: 'Deliberately bland corporate blue-and-white training slide, completely silent ambiently. Click anywhere on the slide, Next button, or press Space to advance.'
+          },
+          {
+            code: '0B', name: '86,400 Seconds', title: '', desc: '',
+            note: 'Shows the sterile 86,400-second quota. Advancing glitches it to 86,401, cracks the deck, and shatters it into glowing 3D shards.'
+          },
+          {
+            code: 'ACT 01', name: 'Inside One Second',
+            title: 'Inside One Second',
+            desc: 'In 1 nanosecond, light travels just 30 cm. In 80 milliseconds, your brain finally stitches senses into "now." In 1.000 second, Earth carries you nearly 30 km through space.',
+            note: 'Drag the canvas to orbit the photon wave and neural pulse; scroll to zoom. Scrub the log time slider (1 ns → 80 ms → 1.000 s) with live distance readouts.'
+          },
+          {
+            code: 'ACT 02', name: '5,000 Weeks',
+            title: '5,000 Weeks',
+            desc: 'These 5,000 floating blocks represent an entire 100-year human lifespan. Set your age and subtract sleep, work, chores, and screens to see how few golden free weeks remain.',
+            note: 'Hover over the 3D cube matrix to pulse nearby blocks, drag to orbit, scroll to zoom. Adjust the Age slider (0–100) and toggle the four deduction pills.'
+          },
+          {
+            code: 'ACT 03', name: 'Memory Folding',
+            title: 'Logarithmic Memory',
+            desc: 'Why did summer at age 8 feel like a century while last year vanished in a blink? In subjective memory, childhood arches stretch wide while later decades rapidly fold.',
+            note: 'Drag to orbit the 80 luminous year arches. Toggle between Linear Clock Time and Logarithmic Subjective Time to watch the perceived midpoint shift from age 40 to 18.'
+          },
+          {
+            code: 'ACT 04', name: 'Deep Time',
+            title: '13.8 Billion Years',
+            desc: 'Place your lifespan inside the cosmic deep-time spire. Rising from the Big Bang to the apex, all of human history and this exact second form a razor-thin spark at the tip.',
+            note: 'Drag to rotate the 13.8B-year spiral star tower; click the epoch jump buttons or scrub the depth slider to travel seamlessly from the Big Bang to this exact second.'
+          },
+          {
+            code: 'ACT 05', name: 'Entropy & Reversal',
+            title: 'Entropy & Reversal',
+            desc: 'The Second Law of Thermodynamics gives time its one-way arrow: crystalline order inevitably scatters into stardust. Click the crystal to shatter it, or rewind time yourself.',
+            note: 'Drag to orbit the 1,600-shard octahedral monolith. Click directly on the crystal or press Shatter to explode it, scrub Entropy (0%–100%), or click Rewind.'
+          },
+          {
+            code: 'ACT 06', name: 'Two Ways',
+            title: 'Autopilot vs. Presence',
+            desc: 'The exact same physical second. Left: a cold monochrome wireframe tunnel moving relentlessly on rails. Right: warm flowing aurora and golden constellations. Drag to compare.',
+            note: 'Dual-viewport WebGL Scissor Test rendering two independent 3D worlds simultaneously. Drag horizontally anywhere on the canvas or drag the glowing center handle.'
+          },
+          {
+            code: 'ACT 07', name: 'The 86,401st Second',
+            title: 'The 86,401st Second',
+            desc: 'The universe has run for 13.8 billion years. The few minutes you spent here will never replay again. Drag to orbit the starfield, or click anywhere to illuminate this second.',
+            note: 'Live real-time millisecond clock. Drag to orbit the golden star ring; single-click anywhere in space or press "Ignite This Second" to bloom a 3D star ripple + felt piano chord.'
+          }
+        ],
+
+        act1ScaleLbl: 'Logarithmic Time Scale',
+        act1PhotonLbl: 'Photon Distance',
+        act1EarthLbl: 'Earth Orbit Travel',
+        act1Readouts: {
+          ns: 'Quantum & CPU scale: In 1 nanosecond, light travels just 30 cm (one ruler)',
+          us: 'Microsecond scale: High-speed shutter freezes motion; sound barely moves',
+          ms80: 'Human consciousness lag: Your brain takes 80 ms to assemble "now"',
+          sec1: 'One full second: Earth sweeps 29.8 km around the Sun; light circles Earth 7.5×'
+        },
+
+        act2FreeLbl: 'Remaining Free & Conscious Time',
+        act2AgeLbl: 'Your Age',
+        act2AgeVal: (a) => `${a} yrs`,
+        act2FreeVal: (w, pct) => `${w.toLocaleString()} wks (${pct}%)`,
+        act2Pills: { sleep: 'Sleep -33%', work: 'Work -20%', chores: 'Chores -15%', screen: 'Screens -12%' },
+
+        act3Linear: 'Linear Clock Time',
+        act3Log: 'Logarithmic Subjective Time',
+        act3HintLinear: 'Physical Midpoint · Age 40 (Equally spaced year arches)',
+        act3HintLog: 'Subjective Midpoint · Age 18 (Childhood wide, later decades folded)',
+
+        act4Pills: ['Big Bang 13.8B', 'Earth 4.5B', 'Humans 300K', 'Now 1s'],
+        act4Captions: [
+          '13.8 Billion Years Ago: Cosmic inflation—space, time, and starlight ignite',
+          '4.5 Billion Years Ago: Swirling stardust coalesces into molten planet Earth',
+          '300,000 Years Ago: Homo sapiens gaze at the night sky and kindle fire',
+          'This Exact Second: At the apex of 13.8 billion years, you are breathing right now'
+        ],
+
+        act5Order: '0% Crystalline Order',
+        act5Chaos: '100% Chaotic Dust',
+        act5Shatter: 'Shatter',
+        act5Rewind: 'Rewind Time',
+
+        splitLeft: 'Autopilot',
+        splitRight: 'Presence',
+        act6Hint: '← Drag horizontally anywhere or move the divider to compare →',
+
+        finaleKicker: 'THE 86,401ST SECOND · NOW',
+        finaleElapsed: (s) => `${s.toLocaleString()} / 86,400 seconds elapsed today`,
+        finaleCopy: 'The universe has run for 13.8 billion years. The few minutes you spent here will never replay again. Drag to orbit the starfield, or click anywhere to illuminate this second.',
+        btnIgnite: 'Ignite This Second',
+        igniteCount: (n) => `${n} illuminated`,
+        btnReplay: 'Replay Journey'
+      }
+    };
+
+    /* ============================================================
+       2. BUZZ-FREE MINIMAL FELT PIANO & REVERB WEB AUDIO ENGINE
+          - ZERO continuous oscillators
+          - ZERO drone / hum / continuous noise
+          - Pure sparse generative felt piano (Dmaj9 / Bm9) every 4.5–7.5s
+       ============================================================ */
+    class MinimalFeltPianoAudio {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.masterLPF = null;
+        this.compressor = null;
+        this.dryBus = null;
+        this.wetBus = null;
+        this.convolver = null;
+
+        this.initialized = false;
+        this.muted = false;
+        this.volumePct = 45;
+        this.currentStep = 0;
+
+        this.ambientTimer = null;
+        this.lastMicroToneMs = 0;
+
+        // Warm Dmaj9 / Bm9 pentatonic voicings (Hz)
+        this.scalePalette = [
+          146.83, // D3
+          220.00, // A3
+          246.94, // B3
+          293.66, // D4
+          329.63, // E4
+          369.99, // F#4
+          440.00, // A4
+          554.37  // C#5
+        ];
+        this.lastNoteIdx = 3;
+      }
+
+      unlock() {
+        if (!this.initialized) {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+
+            this.dryBus = this.ctx.createGain();
+            this.dryBus.gain.value = 0.62;
+
+            this.wetBus = this.ctx.createGain();
+            this.wetBus.gain.value = 0.78;
+
+            this.convolver = this.ctx.createConvolver();
+            this.convolver.buffer = this._buildDarkStereoReverb(3.0);
+
+            this.masterLPF = this.ctx.createBiquadFilter();
+            this.masterLPF.type = 'lowpass';
+            this.masterLPF.frequency.value = 2100;
+            this.masterLPF.Q.value = 0.6;
+
+            this.compressor = this.ctx.createDynamicsCompressor();
+            this.compressor.threshold.value = -16;
+            this.compressor.knee.value = 22;
+            this.compressor.ratio.value = 3.2;
+            this.compressor.attack.value = 0.012;
+            this.compressor.release.value = 0.28;
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this._computeMasterGain();
+
+            this.dryBus.connect(this.masterLPF);
+            this.wetBus.connect(this.convolver);
+            this.convolver.connect(this.masterLPF);
+            this.masterLPF.connect(this.compressor);
+            this.compressor.connect(this.masterGain);
+            this.masterGain.connect(this.ctx.destination);
+
+            this.initialized = true;
+            this._syncAmbientScheduler();
+          } catch (err) {
+            console.warn('Web Audio unavailable:', err);
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      // Synthesize a 3.0s dark, warm stereo convolution impulse (no harsh shimmer)
+      _buildDarkStereoReverb(durationSec) {
+        const sr = this.ctx.sampleRate;
+        const length = Math.floor(sr * durationSec);
+        const impulse = this.ctx.createBuffer(2, length, sr);
+
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const fadeIn = Math.min(1, i / (sr * 0.018));
+            const decay = Math.pow(1 - t, 3.2) * fadeIn;
+            const white = Math.random() * 2 - 1;
+            const alpha = Math.max(0.025, 0.24 * (1 - t * 0.88));
+            lp += alpha * (white - lp);
+            data[i] = lp * decay * 0.72;
+          }
+        }
+        return impulse;
+      }
+
+      _computeMasterGain() {
+        if (this.muted || this.volumePct <= 0) return 0.00001;
+        return Math.min(0.72, Math.pow(this.volumePct / 100, 1.15) * 0.78);
+      }
+
+      setVolume(pct) {
+        this.volumePct = Math.max(0, Math.min(100, pct));
+        if (this.volumePct > 0 && this.muted) this.muted = false;
+        if (this.initialized && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(this._computeMasterGain(), this.ctx.currentTime, 0.06);
+        }
+        this._syncAmbientScheduler();
+      }
+
+      setMuted(m) {
+        this.muted = m;
+        if (this.initialized && this.masterGain) {
+          this.masterGain.gain.setTargetAtTime(this._computeMasterGain(), this.ctx.currentTime, 0.06);
+        }
+        this._syncAmbientScheduler();
+      }
+
+      setStep(step) {
+        this.currentStep = step;
+        this._syncAmbientScheduler();
+      }
+
+      _syncAmbientScheduler() {
+        if (!this.initialized) return;
+        const active = this.currentStep >= 2 && !this.muted && this.volumePct > 0;
+        if (active) {
+          if (!this.ambientTimer) this._scheduleNextNote(1800);
+        } else {
+          if (this.ambientTimer) {
+            clearTimeout(this.ambientTimer);
+            this.ambientTimer = null;
+          }
+        }
+      }
+
+      // Sparse generative Felt Piano: ONE soft note or gentle two-note interval every 4.5s – 7.5s
+      _scheduleNextNote(delayMs) {
+        if (this.ambientTimer) clearTimeout(this.ambientTimer);
+        this.ambientTimer = setTimeout(() => {
+          this.ambientTimer = null;
+          if (this.currentStep < 2 || this.muted || this.volumePct <= 0 || !this.initialized) return;
+
+          const delta = Math.floor(Math.random() * 5) - 2;
+          let idx = Math.max(0, Math.min(this.scalePalette.length - 1, this.lastNoteIdx + delta));
+          if (idx === this.lastNoteIdx) idx = (idx + 2) % this.scalePalette.length;
+          this.lastNoteIdx = idx;
+
+          this.playFeltPianoNote(this.scalePalette[idx], 0.19, 4.2, 0.07);
+
+          // 35% chance for a gentle two-note interval
+          if (Math.random() < 0.35) {
+            const pIdx = (idx + (Math.random() < 0.5 ? 2 : 3)) % this.scalePalette.length;
+            setTimeout(() => {
+              if (this.currentStep >= 2 && !this.muted) {
+                this.playFeltPianoNote(this.scalePalette[pIdx], 0.12, 4.5, 0.1);
+              }
+            }, 260 + Math.random() * 280);
+          }
+
+          this._scheduleNextNote(4500 + Math.random() * 3000);
+        }, delayMs);
+      }
+
+      // Single warm Felt Piano note: triangle + sine blend -> LPF (1100Hz -> 320Hz) -> dry + dark stereo reverb
+      playFeltPianoNote(freq, peakGain = 0.19, releaseSec = 4.0, attackSec = 0.065) {
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        const oscSine = ctx.createOscillator();
+        const oscTri = ctx.createOscillator();
+        oscSine.type = 'sine';
+        oscTri.type = 'triangle';
+        oscSine.frequency.setValueAtTime(freq, now);
+        oscTri.frequency.setValueAtTime(freq * 1.0011, now);
+
+        const gSine = ctx.createGain();
+        const gTri = ctx.createGain();
+        gSine.gain.value = 0.78;
+        gTri.gain.value = 0.22;
+
+        const lpf = ctx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.setValueAtTime(Math.min(1100, freq * 3.1), now);
+        lpf.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.1), now + 1.8);
+        lpf.Q.value = 0.65;
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(peakGain, now + attackSec);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + attackSec + releaseSec);
+
+        const wetSend = ctx.createGain();
+        wetSend.gain.value = 0.85;
+
+        oscSine.connect(gSine);
+        oscTri.connect(gTri);
+        gSine.connect(lpf);
+        gTri.connect(lpf);
+        lpf.connect(env);
+
+        env.connect(this.dryBus);
+        env.connect(wetSend);
+        wetSend.connect(this.wetBus);
+
+        const stopAt = now + attackSec + releaseSec + 0.08;
+        oscSine.start(now);
+        oscTri.start(now);
+        oscSine.stop(stopAt);
+        oscTri.stop(stopAt);
+      }
+
+      // Act 0A/0B: Subtle crisp mechanical click (zero ambient sound)
+      playPptClick() {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.022);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.085, now + 0.003);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+
+        osc.connect(env);
+        env.connect(this.dryBus);
+        osc.start(now);
+        osc.stop(now + 0.032);
+      }
+
+      // Shatter Twist (0B -> 1): Clean low-pass sub-drop (85Hz -> 28Hz, 0.9s) + 6 high glass chime harmonics (NO white noise)
+      playTwistShatter() {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        // Clean cinema sub-bass drop
+        const dropStart = now + 0.28;
+        const sub = ctx.createOscillator();
+        const subLPF = ctx.createBiquadFilter();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(85, dropStart);
+        sub.frequency.exponentialRampToValueAtTime(28, dropStart + 0.85);
+
+        subLPF.type = 'lowpass';
+        subLPF.frequency.value = 180;
+
+        subGain.gain.setValueAtTime(0.0001, dropStart);
+        subGain.gain.linearRampToValueAtTime(0.36, dropStart + 0.035);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, dropStart + 0.92);
+
+        sub.connect(subLPF);
+        subLPF.connect(subGain);
+        subGain.connect(this.dryBus);
+        sub.start(dropStart);
+        sub.stop(dropStart + 0.96);
+
+        // 6 delicate high glass chime harmonics into reverb
+        const glassChimes = [587.33, 739.99, 880.00, 987.77, 1174.66, 1318.51];
+        glassChimes.forEach((freq, idx) => {
+          const t = dropStart + 0.03 + idx * 0.075;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+
+          env.gain.setValueAtTime(0.0001, t);
+          env.gain.linearRampToValueAtTime(0.07 - idx * 0.005, t + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0001, t + 2.7);
+
+          osc.connect(env);
+          env.connect(this.wetBus);
+          osc.start(t);
+          osc.stop(t + 2.75);
+        });
+      }
+
+      // Gentle interval on act transition
+      playSceneTransition(step) {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const pairs = {
+          2: [293.66, 440.00],
+          3: [246.94, 369.99],
+          4: [220.00, 329.63],
+          5: [146.83, 293.66],
+          6: [246.94, 440.00],
+          7: [293.66, 369.99],
+          8: [293.66, 554.37]
+        };
+        const p = pairs[step] || [293.66, 440.00];
+        this.playFeltPianoNote(p[0], 0.15, 3.4, 0.055);
+        setTimeout(() => {
+          if (!this.muted) this.playFeltPianoNote(p[1], 0.11, 3.6, 0.08);
+        }, 125);
+      }
+
+      // Throttled (150ms cooldown) whisper-soft tick for sliders & UI clicks
+      playMicroTick(norm01 = 0.5, force = false) {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const nowMs = performance.now();
+        if (!force && nowMs - this.lastMicroToneMs < 150) return;
+        this.lastMicroToneMs = nowMs;
+
+        const idx = Math.max(0, Math.min(this.scalePalette.length - 1, Math.floor(norm01 * this.scalePalette.length)));
+        const freq = this.scalePalette[idx] * 2;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.05, now + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+        osc.connect(env);
+        env.connect(this.dryBus);
+        env.connect(this.wetBus);
+        osc.start(now);
+        osc.stop(now + 0.68);
+      }
+
+      // Delicate cascade for Act 5 Shatter / Rewind
+      playCrystalCascade(isRewind) {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const notes = isRewind
+          ? [293.66, 369.99, 440.00, 554.37, 587.33]
+          : [587.33, 440.00, 369.99, 293.66, 220.00];
+        notes.forEach((f, idx) => {
+          setTimeout(() => {
+            if (!this.muted) this.playFeltPianoNote(f, 0.11, 2.3, 0.035);
+          }, idx * 80);
+        });
+      }
+
+      // Act 7: Warm Felt Piano chord when igniting a second
+      playIgniteChord(count) {
+        this.unlock();
+        if (!this.initialized || this.muted || this.volumePct <= 0) return;
+        const voicings = [
+          [146.83, 293.66, 369.99, 440.00, 554.37], // Dmaj9
+          [246.94, 293.66, 369.99, 440.00, 554.37], // Bm9
+          [196.00, 293.66, 369.99, 440.00, 493.88], // Gmaj9
+          [220.00, 293.66, 329.63, 440.00, 554.37]  // A6/9
+        ];
+        const chord = voicings[count % voicings.length];
+        chord.forEach((f, i) => {
+          setTimeout(() => {
+            if (!this.muted) this.playFeltPianoNote(f, 0.12 - i * 0.009, 4.4, 0.045 + i * 0.01);
+          }, i * 56);
+        });
+      }
+    }
+
+    const sound = new MinimalFeltPianoAudio();
+
+    /* ============================================================
+       3. GLOBAL STATE & CAMERA ORBIT CONTROLLER STATE
+       ============================================================ */
+    const state = {
+      lang: 'zh',
+      step: 0, // 0..8 (0A, 0B, Act 1..Act 7)
+      isTwisting: false,
+      notesOpen: false,
+      webglReady: false,
+
+      // Orbit / Zoom Camera State (responsive mouse drag + wheel)
+      orbit: {
+        baseDist: 12,
+        baseYaw: 0,
+        basePitch: 0.05,
+        minDist: 4,
+        maxDist: 32,
+        fov: 50,
+        lookTarget: new THREE.Vector3(0, 0, 0),
+
+        curDist: 12,
+        curYaw: 0,
+        curPitch: 0.05,
+        curLook: new THREE.Vector3(0, 0, 0),
+
+        userYawTarget: 0,
+        userPitchTarget: 0,
+        userZoomTarget: 1.0,
+        userYaw: 0,
+        userPitch: 0,
+        userZoom: 1.0
+      },
+
+      // Pointer tracking for hover & smart Click vs Drag (< 6px = click)
+      pointer: {
+        isDown: false,
+        startX: 0,
+        startY: 0,
+        lastX: 0,
+        lastY: 0,
+        movedDist: 0,
+        ndcX: 0,
+        ndcY: 0,
+        isOverCanvas: false
+      },
+
+      // Act 1
+      act1Slider: 87.8, // 80ms
+
+      // Act 2 (5,000 weeks / 0-100 yrs)
+      act2Age: 28,
+      act2Sub: { sleep: false, work: false, chores: false, screen: false },
+      act2HoverLocal: new THREE.Vector3(999, 999, 0),
+      act2HoverActive: false,
+
+      // Act 3
+      act3LogMode: false,
+
+      // Act 4 (Deep-time spiral 0..100 depth)
+      act4Depth: 0,
+      act4EpochIdx: 0,
+
+      // Act 5 (Entropy 0..1)
+      act5Entropy: 0,
+      act5TargetEntropy: 0,
+
+      // Act 6 (Split screen ratio)
+      splitRatio: 0.5,
+      isDraggingSplitHandle: false,
+
+      // Act 7
+      ignitedCount: 0
+    };
+
+    /* ============================================================
+       4. THREE.JS STAGE, RAYCASTER & 8-ACT SCENE BUILDERS
+       ============================================================ */
+    let renderer, mainScene, mainCamera;
+    let splitSceneLeft, splitSceneRight, splitCamLeft, splitCamRight;
+    let glowSpriteTexture, starfieldPoints;
+    let raycaster, hoverPlane;
+
+    const sceneGroups = {};
+    let twistShards = null;
+    let twistShardActive = false;
+    let twistShardTime = 0;
+
+    const act1Objs = {};
+    const act2Objs = {};
+    const act3Objs = {};
+    const act4Objs = {};
+    const act5Objs = {};
+    const act6Objs = { leftTunnels: [], leftRings: [], rightAurora: null, rightConstellation: null };
+    const act7Objs = { waves: [], ring: null };
+
+    const dummyObj = new THREE.Object3D();
+    const tmpColor = new THREE.Color();
+    const tmpVec = new THREE.Vector3();
+    const tmpVec2 = new THREE.Vector3();
+
+    function createGlowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.28, 'rgba(255,255,255,0.85)');
+      g.addColorStop(0.56, 'rgba(255,255,255,0.2)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function initThreeSafe() {
+      try {
+        if (typeof THREE === 'undefined') {
+          console.warn('Three.js not loaded.');
+          return;
+        }
+        const canvas = document.getElementById('webgl-canvas');
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.setClearColor(0x05070e, 1);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        glowSpriteTexture = createGlowTexture();
+        raycaster = new THREE.Raycaster();
+        hoverPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+
+        mainScene = new THREE.Scene();
+        mainScene.background = new THREE.Color(0x05070e);
+        mainScene.fog = new THREE.FogExp2(0x05070e, 0.0075);
+
+        mainCamera = new THREE.PerspectiveCamera(50, w / h, 0.1, 460);
+        mainCamera.position.set(0, 0, 14);
+
+        mainScene.add(new THREE.AmbientLight(0x94a3b8, 0.72));
+        const d1 = new THREE.DirectionalLight(0x38bdf8, 1.35);
+        d1.position.set(12, 18, 16);
+        mainScene.add(d1);
+        const d2 = new THREE.DirectionalLight(0xfbbf24, 1.15);
+        d2.position.set(-14, -8, 10);
+        mainScene.add(d2);
+
+        buildGlobalStarfield();
+        buildTwistShards();
+
+        buildAct1InsideSecond();
+        buildAct2FourThousandWeeks();
+        buildAct3MemoryCorridor();
+        buildAct4DeepTimeSpire();
+        buildAct5EntropyOctahedron();
+        buildAct6SplitWorlds(w / h);
+        buildAct7ReturnToNow();
+
+        Object.values(sceneGroups).forEach(g => { g.visible = false; });
+        state.webglReady = true;
+      } catch (err) {
+        console.error('WebGL initialization failed gracefully:', err);
+      }
+    }
+
+    function buildGlobalStarfield() {
+      const count = 1600;
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+      const palette = [new THREE.Color(0xe2e8f0), new THREE.Color(0x38bdf8), new THREE.Color(0xfde68a), new THREE.Color(0x94a3b8)];
+
+      for (let i = 0; i < count; i++) {
+        const r = 48 + Math.random() * 145;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+        pos[i * 3 + 2] = r * Math.cos(ph);
+        const c = palette[i % palette.length];
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+      starfieldPoints = new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          size: 0.72,
+          map: glowSpriteTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.62,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      mainScene.add(starfieldPoints);
+    }
+
+    function buildTwistShards() {
+      const count = 140;
+      const geo = new THREE.TetrahedronGeometry(0.42, 0);
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.14,
+        metalness: 0.35,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.32,
+        transparent: true,
+        opacity: 0.92
+      });
+      const mesh = new THREE.InstancedMesh(geo, mat, count);
+      const data = [];
+      const colors = [new THREE.Color(0xf8fafc), new THREE.Color(0x38bdf8), new THREE.Color(0xf43f5e), new THREE.Color(0xfbbf24)];
+
+      for (let i = 0; i < count; i++) {
+        const startPos = new THREE.Vector3((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 5.2, 5.5 + (Math.random() - 0.5) * 1.2);
+        const vel = new THREE.Vector3(
+          startPos.x * (0.85 + Math.random() * 1.25),
+          startPos.y * (0.85 + Math.random() * 1.25) + (Math.random() - 0.5) * 2,
+          (Math.random() - 0.1) * 11
+        );
+        const rotSpeed = new THREE.Vector3((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+        const scale = new THREE.Vector3(0.35 + Math.random() * 1.4, 0.25 + Math.random() * 1.0, 0.08 + Math.random() * 0.18);
+        data.push({ startPos, vel, rotSpeed, scale });
+        mesh.setColorAt(i, colors[i % colors.length]);
+      }
+      mesh.instanceColor.needsUpdate = true;
+      mesh.visible = false;
+      mainScene.add(mesh);
+      twistShards = { mesh, data, mat };
+    }
+
+    function triggerWebGLShatter() {
+      if (!twistShards) return;
+      twistShardActive = true;
+      twistShardTime = 0;
+      twistShards.mesh.visible = true;
+      twistShards.mat.opacity = 0.94;
+    }
+
+    /* ---------- STEP 2 (ACT 1): INSIDE ONE SECOND ---------- */
+    function buildAct1InsideSecond() {
+      const group = new THREE.Group();
+      sceneGroups[2] = group;
+      mainScene.add(group);
+
+      const coreGroup = new THREE.Group();
+      const obsidianCore = new THREE.Mesh(
+        new THREE.SphereGeometry(1.72, 32, 32),
+        new THREE.MeshStandardMaterial({ color: 0x071327, roughness: 0.6, metalness: 0.28 })
+      );
+      const neuralSphere = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.86, 3),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.36 })
+      );
+      const innerAura = new THREE.Mesh(
+        new THREE.SphereGeometry(2.15, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.1, side: THREE.BackSide, blending: THREE.AdditiveBlending })
+      );
+      coreGroup.add(obsidianCore, neuralSphere, innerAura);
+      group.add(coreGroup);
+
+      // Expanding Light-Pulse Rings
+      const pulseRings = [];
+      for (let i = 0; i < 6; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.0, 0.018, 10, 88),
+          new THREE.MeshBasicMaterial({
+            color: i % 2 === 0 ? 0xfbbf24 : 0x38bdf8,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        ring.rotation.x = Math.PI * 0.36 + (i % 3) * 0.18;
+        ring.rotation.y = (i % 2 === 0 ? 1 : -1) * 0.25;
+        group.add(ring);
+        pulseRings.push({ mesh: ring, phase: i / 6 });
+      }
+
+      // Golden Photon Orbit + Luminous Trail
+      const photonOrbit = new THREE.Group();
+      photonOrbit.rotation.z = 0.26;
+      photonOrbit.rotation.x = 0.16;
+
+      const photon = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      photon.position.set(2.85, 0, 0);
+      const photonGlow = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowSpriteTexture, color: 0xfbbf24, transparent: true, blending: THREE.AdditiveBlending })
+      );
+      photonGlow.scale.set(1.6, 1.6, 1);
+      photon.add(photonGlow);
+      photonOrbit.add(photon);
+
+      const trailPts = [];
+      for (let i = 0; i <= 48; i++) {
+        const a = -(i / 48) * Math.PI * 1.45;
+        trailPts.push(new THREE.Vector3(Math.cos(a) * 2.85, 0, Math.sin(a) * 2.85));
+      }
+      const tGeo = new THREE.BufferGeometry().setFromPoints(trailPts);
+      const tCol = new Float32Array(trailPts.length * 3);
+      for (let i = 0; i < trailPts.length; i++) {
+        const fade = 1 - i / trailPts.length;
+        tCol[i * 3] = 0.99 * fade; tCol[i * 3 + 1] = 0.78 * fade; tCol[i * 3 + 2] = 0.22 * fade;
+      }
+      tGeo.setAttribute('color', new THREE.BufferAttribute(tCol, 3));
+      photonOrbit.add(new THREE.Line(
+        tGeo,
+        new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+      ));
+      group.add(photonOrbit);
+
+      // Neural Synaptic Nodes
+      const synNodes = [];
+      const synGroup = new THREE.Group();
+      const synGeo = new THREE.SphereGeometry(0.09, 12, 12);
+      for (let i = 0; i < 18; i++) {
+        const th = (i / 18) * Math.PI * 2;
+        const ph = Math.acos(2 * ((i * 0.618) % 1) - 1);
+        const r = 3.6;
+        const node = new THREE.Mesh(
+          synGeo,
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.75 })
+        );
+        node.position.set(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
+        const halo = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowSpriteTexture, color: 0x38bdf8, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending })
+        );
+        halo.scale.set(0.95, 0.95, 1);
+        node.add(halo);
+        synGroup.add(node);
+        synNodes.push({ node, halo, phase: i * 0.55 });
+      }
+      group.add(synGroup);
+
+      Object.assign(act1Objs, { coreGroup, neuralSphere, innerAura, pulseRings, photonOrbit, synGroup, synNodes });
+    }
+
+    /* ---------- STEP 3 (ACT 2): 5,000 WEEKS (0-100 YRS) INSTANCED GRID + HOVER PULSE ---------- */
+    function buildAct2FourThousandWeeks() {
+      const group = new THREE.Group();
+      sceneGroups[3] = group;
+      mainScene.add(group);
+
+      const ROWS = 100;
+      const COLS = 50;
+      const TOTAL = ROWS * COLS;
+
+      const geo = new THREE.BoxGeometry(0.22, 0.22, 0.22);
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.26,
+        metalness: 0.34
+      });
+
+      const instanced = new THREE.InstancedMesh(geo, mat, TOTAL);
+      const spacingX = 0.34;
+      const spacingY = 0.27;
+      const offsetX = ((COLS - 1) * spacingX) / 2;
+      const offsetY = ((ROWS - 1) * spacingY) / 2;
+
+      const category = new Uint8Array(TOTAL);
+      const curZ = new Float32Array(TOTAL);
+      const curScale = new Float32Array(TOTAL);
+
+      // Deterministic per-row partition so subtracting sleep/work/chores/screen applies cleanly to EVERY remaining year!
+      // Within each 50-week row: 17 sleep (34%), 10 work (20%), 7 chores (14%), 6 screen (12%), 10 free (20%)
+      let seed = 86401;
+      const nextRand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+
+      for (let r = 0; r < ROWS; r++) {
+        const colsOrder = [];
+        for (let c = 0; c < COLS; c++) colsOrder.push(c);
+        for (let i = COLS - 1; i > 0; i--) {
+          const j = Math.floor(nextRand() * (i + 1));
+          const tmp = colsOrder[i];
+          colsOrder[i] = colsOrder[j];
+          colsOrder[j] = tmp;
+        }
+        for (let k = 0; k < COLS; k++) {
+          const idx = r * COLS + colsOrder[k];
+          if (k < 17) category[idx] = 1;      // Sleep ~33%
+          else if (k < 27) category[idx] = 2; // Work 20%
+          else if (k < 34) category[idx] = 3; // Chores ~15%
+          else if (k < 40) category[idx] = 4; // Screen 12%
+          else category[idx] = 0;             // Free 20%
+        }
+      }
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          curZ[idx] = 0;
+          curScale[idx] = 1;
+          dummyObj.position.set(c * spacingX - offsetX, offsetY - r * spacingY, 0);
+          dummyObj.scale.set(1, 1, 1);
+          dummyObj.updateMatrix();
+          instanced.setMatrixAt(idx, dummyObj.matrix);
+          instanced.setColorAt(idx, new THREE.Color(0xfbbf24));
+        }
+      }
+      instanced.instanceMatrix.needsUpdate = true;
+      instanced.instanceColor.needsUpdate = true;
+      group.add(instanced);
+
+      const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(COLS * spacingX + 0.85, ROWS * spacingY + 0.85, 0.6));
+      group.add(new THREE.LineSegments(
+        frameGeo,
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 })
+      ));
+
+      Object.assign(act2Objs, { instanced, ROWS, COLS, TOTAL, spacingX, spacingY, offsetX, offsetY, category, curZ, curScale });
+      updateAct2Colors();
+    }
+
+    function isAct2CubeSubtracted(cat) {
+      if (cat === 1) return state.act2Sub.sleep;
+      if (cat === 2) return state.act2Sub.work;
+      if (cat === 3) return state.act2Sub.chores;
+      if (cat === 4) return state.act2Sub.screen;
+      return false;
+    }
+
+    function updateAct2Colors() {
+      if (!act2Objs.instanced) return;
+      const { instanced, ROWS, COLS, category } = act2Objs;
+
+      const cPast = new THREE.Color(0x1e3a5f);
+      const cGold = new THREE.Color(0xfbbf24);
+      const cWarm = new THREE.Color(0xfef08a);
+      const cDimSleep = new THREE.Color(0x0f172a);
+      const cDimWork = new THREE.Color(0x142034);
+      const cDimChores = new THREE.Color(0x172130);
+      const cDimScreen = new THREE.Color(0x261528);
+      const dimMap = [cGold, cDimSleep, cDimWork, cDimChores, cDimScreen];
+
+      for (let r = 0; r < ROWS; r++) {
+        const isPast = r < state.act2Age;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const cat = category[idx];
+          if (isPast) {
+            instanced.setColorAt(idx, cPast);
+          } else if (isAct2CubeSubtracted(cat)) {
+            instanced.setColorAt(idx, dimMap[cat]);
+          } else {
+            tmpColor.copy(cGold).lerp(cWarm, (1 - r / ROWS) * 0.45);
+            instanced.setColorAt(idx, tmpColor);
+          }
+        }
+      }
+      instanced.instanceColor.needsUpdate = true;
+    }
+
+    /* ---------- STEP 4 (ACT 3): LOGARITHMIC MEMORY CORRIDOR ---------- */
+    function buildAct3MemoryCorridor() {
+      const group = new THREE.Group();
+      sceneGroups[4] = group;
+      mainScene.add(group);
+
+      const ARCH_COUNT = 80;
+      const arches = [];
+      const curZ = new Float32Array(ARCH_COUNT);
+
+      const archGeo = new THREE.TorusGeometry(3.4, 0.042, 10, 48, Math.PI * 1.25);
+      const cYouth = new THREE.Color(0x38bdf8);
+      const cMid = new THREE.Color(0x34d399);
+      const cGold = new THREE.Color(0xfbbf24);
+
+      for (let i = 0; i < ARCH_COUNT; i++) {
+        const age = i + 1;
+        const t = i / (ARCH_COUNT - 1);
+        const col = new THREE.Color();
+        if (t < 0.45) col.copy(cYouth).lerp(cMid, t / 0.45);
+        else col.copy(cMid).lerp(cGold, (t - 0.45) / 0.55);
+
+        const isDecade = (age % 10 === 0);
+        const isAge18 = (age === 18);
+
+        const mat = new THREE.MeshBasicMaterial({
+          color: isAge18 ? 0xfbbf24 : col,
+          transparent: true,
+          opacity: isAge18 ? 0.98 : (isDecade ? 0.78 : 0.4),
+          blending: THREE.AdditiveBlending
+        });
+
+        const mesh = new THREE.Mesh(archGeo, mat);
+        mesh.rotation.z = -Math.PI * 0.125;
+        if (isAge18) mesh.scale.set(1.1, 1.1, 2.2);
+        else if (isDecade) mesh.scale.set(1.04, 1.04, 1.4);
+
+        const z = 8 - t * 116;
+        mesh.position.set(0, -0.4, z);
+        curZ[i] = z;
+        group.add(mesh);
+        arches.push({ mesh, age });
+      }
+
+      const marker18 = new THREE.Mesh(
+        new THREE.TorusGeometry(3.85, 0.055, 12, 64, Math.PI * 1.25),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending })
+      );
+      marker18.rotation.z = -Math.PI * 0.125;
+      marker18.position.set(0, -0.4, curZ[17]);
+      group.add(marker18);
+
+      const railMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16 });
+      [-3.2, 3.2].forEach(x => {
+        const g = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x, -2.1, 14),
+          new THREE.Vector3(x, -2.1, -114)
+        ]);
+        group.add(new THREE.Line(g, railMat));
+      });
+
+      const sCount = 600;
+      const sPos = new Float32Array(sCount * 3);
+      for (let i = 0; i < sCount; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 1.2 + Math.random() * 5.2;
+        sPos[i * 3] = Math.cos(a) * r;
+        sPos[i * 3 + 1] = Math.sin(a) * r - 0.2;
+        sPos[i * 3 + 2] = 12 - Math.random() * 124;
+      }
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      const stream = new THREE.Points(
+        sGeo,
+        new THREE.PointsMaterial({ size: 0.22, map: glowSpriteTexture, color: 0xbae6fd, transparent: true, opacity: 0.62, depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      group.add(stream);
+
+      Object.assign(act3Objs, { arches, curZ, marker18, stream, sPos });
+    }
+
+    /* ---------- STEP 5 (ACT 4): 13.8B DEEP-TIME SPIRAL TOWER ---------- */
+    function buildAct4DeepTimeSpire() {
+      const group = new THREE.Group();
+      sceneGroups[5] = group;
+      mainScene.add(group);
+
+      const count = 6000;
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+
+      const cBigBang = new THREE.Color(0xf43f5e);
+      const cAmber = new THREE.Color(0xfb923c);
+      const cCosmic = new THREE.Color(0x6366f1);
+      const cEarth = new THREE.Color(0x38bdf8);
+      const cLife = new THREE.Color(0x34d399);
+      const cCiv = new THREE.Color(0xfef9c3);
+
+      for (let i = 0; i < count; i++) {
+        const t = i / count;
+        const y = -32 + t * 72;
+        const baseR = Math.pow(1 - t, 1.35) * 14.5 + 0.08;
+        const turns = t * Math.PI * 16 + (i % 3) * (Math.PI * 2 / 3);
+        const spread = (Math.random() - 0.5) * (0.4 + (1 - t) * 2.5);
+
+        pos[i * 3] = Math.cos(turns) * (baseR + spread);
+        pos[i * 3 + 1] = y + (Math.random() - 0.5) * 0.6;
+        pos[i * 3 + 2] = Math.sin(turns) * (baseR + spread);
+
+        const c = new THREE.Color();
+        if (t < 0.16) c.copy(cBigBang).lerp(cAmber, t / 0.16);
+        else if (t < 0.45) c.copy(cAmber).lerp(cCosmic, (t - 0.16) / 0.29);
+        else if (t < 0.72) c.copy(cCosmic).lerp(cEarth, (t - 0.45) / 0.27);
+        else if (t < 0.92) c.copy(cEarth).lerp(cLife, (t - 0.72) / 0.20);
+        else c.copy(cLife).lerp(cCiv, (t - 0.92) / 0.08);
+
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+      group.add(new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          size: 0.42,
+          map: glowSpriteTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      ));
+
+      for (let strand = 0; strand < 2; strand++) {
+        const pts = [];
+        for (let s = 0; s <= 240; s++) {
+          const t = s / 240;
+          const y = -32 + t * 72;
+          const r = Math.pow(1 - t, 1.35) * 14.5 + 0.06;
+          const ang = t * Math.PI * 16 + strand * Math.PI;
+          pts.push(new THREE.Vector3(Math.cos(ang) * r, y, Math.sin(ang) * r));
+        }
+        const rg = new THREE.BufferGeometry().setFromPoints(pts);
+        group.add(new THREE.Line(
+          rg,
+          new THREE.LineBasicMaterial({ color: strand === 0 ? 0x38bdf8 : 0xfbbf24, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending })
+        ));
+      }
+
+      const epochYs = [-30, -2, 30, 39.9];
+      const epochCols = [0xf43f5e, 0x38bdf8, 0xfbbf24, 0xffffff];
+      const epochRings = [];
+      epochYs.forEach((ey, idx) => {
+        const t = (ey + 32) / 72;
+        const r = Math.max(0.45, Math.pow(1 - t, 1.35) * 14.5 + 0.65);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(r, idx === 3 ? 0.035 : 0.06, 12, 64),
+          new THREE.MeshBasicMaterial({ color: epochCols[idx], transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = ey;
+        group.add(ring);
+        epochRings.push(ring);
+      });
+
+      const apexSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowSpriteTexture, color: 0xfef08a, transparent: true, blending: THREE.AdditiveBlending })
+      );
+      apexSprite.position.set(0, 40.05, 0);
+      apexSprite.scale.set(2.3, 2.3, 1);
+      group.add(apexSprite);
+
+      Object.assign(act4Objs, { spireGroup: group, apexSprite, epochRings });
+    }
+
+    /* ---------- STEP 6 (ACT 5): 1,600-SHARD OCTAHEDRAL CRYSTAL + CLICK HIT TARGET ---------- */
+    function buildAct5EntropyOctahedron() {
+      const group = new THREE.Group();
+      sceneGroups[6] = group;
+      mainScene.add(group);
+
+      const COUNT = 1600;
+      const shardGeo = new THREE.OctahedronGeometry(0.18, 0);
+      const shardMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.16,
+        metalness: 0.58,
+        emissive: 0x0c4a6e,
+        emissiveIntensity: 0.42
+      });
+
+      const instanced = new THREE.InstancedMesh(shardGeo, shardMat, COUNT);
+
+      const baseOct = new THREE.OctahedronGeometry(3.85, 0);
+      const posAttr = baseOct.attributes.position;
+      const triCount = posAttr.count / 3;
+
+      const orderedPos = [];
+      const orderedRot = [];
+      const chaosVel = [];
+      const chaosRot = [];
+      const shardScale = [];
+
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      for (let i = 0; i < COUNT; i++) {
+        const tri = i % triCount;
+        vA.fromBufferAttribute(posAttr, tri * 3);
+        vB.fromBufferAttribute(posAttr, tri * 3 + 1);
+        vC.fromBufferAttribute(posAttr, tri * 3 + 2);
+
+        let r1 = Math.random(), r2 = Math.random();
+        if (r1 + r2 > 1) { r1 = 1 - r1; r2 = 1 - r2; }
+
+        const p = new THREE.Vector3()
+          .copy(vA)
+          .addScaledVector(vB.clone().sub(vA), r1)
+          .addScaledVector(vC.clone().sub(vA), r2);
+
+        const layer = (i % 6 === 0) ? 0.58 : 1.0;
+        p.multiplyScalar(layer);
+        p.y *= 1.24;
+        orderedPos.push(p);
+
+        orderedRot.push(new THREE.Euler(p.x * 0.35, p.y * 0.35, p.z * 0.35));
+
+        const dir = p.clone().normalize().multiplyScalar(5.5 + Math.random() * 14.5);
+        dir.x += (Math.random() - 0.5) * 7.0;
+        dir.y += (Math.random() - 0.5) * 6.5;
+        dir.z += (Math.random() - 0.5) * 7.0;
+        chaosVel.push(dir);
+
+        chaosRot.push(new THREE.Vector3(
+          (Math.random() - 0.5) * 14,
+          (Math.random() - 0.5) * 14,
+          (Math.random() - 0.5) * 14
+        ));
+        shardScale.push(0.62 + Math.random() * 0.85);
+        instanced.setColorAt(i, new THREE.Color(0x38bdf8));
+      }
+      instanced.instanceColor.needsUpdate = true;
+      group.add(instanced);
+
+      const wireOct = new THREE.Mesh(
+        new THREE.OctahedronGeometry(3.96, 0),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.38 })
+      );
+      wireOct.scale.set(1, 1.24, 1);
+      group.add(wireOct);
+
+      // Invisible click hit collider for direct crystal click-to-shatter
+      const hitMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(4.2, 0),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.scale.set(1, 1.24, 1);
+      group.add(hitMesh);
+
+      Object.assign(act5Objs, { instanced, wireOct, hitMesh, COUNT, orderedPos, orderedRot, chaosVel, chaosRot, shardScale });
+    }
+
+    /* ---------- STEP 7 (ACT 6): DUAL-VIEWPORT SCISSOR SPLIT-SCREEN ---------- */
+    function buildAct6SplitWorlds(aspect) {
+      // LEFT WORLD: AUTOPILOT (Cold mechanical monochrome wireframe tunnel)
+      splitSceneLeft = new THREE.Scene();
+      splitSceneLeft.background = new THREE.Color(0x090d14);
+      splitSceneLeft.fog = new THREE.FogExp2(0x090d14, 0.042);
+
+      splitCamLeft = new THREE.PerspectiveCamera(56, aspect, 0.1, 120);
+      splitCamLeft.position.set(0, 0, 8);
+
+      const tunnelFrameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(6.8, 4.8, 0.25));
+      const tunnelMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 });
+      for (let i = 0; i < 24; i++) {
+        const frame = new THREE.LineSegments(tunnelFrameGeo, tunnelMat);
+        frame.position.set(0, 0, -i * 2.6);
+        splitSceneLeft.add(frame);
+        act6Objs.leftTunnels.push(frame);
+      }
+
+      const railMat = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.45 });
+      [[-3.4, -2.4], [3.4, -2.4], [-3.4, 2.4], [3.4, 2.4], [-1.2, -2.4], [1.2, -2.4]].forEach(([x, y]) => {
+        const g = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(x, y, 10),
+          new THREE.Vector3(x, y, -64)
+        ]);
+        splitSceneLeft.add(new THREE.Line(g, railMat));
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(1.5 + i * 0.65, 0.018, 6, 32),
+          new THREE.MeshBasicMaterial({ color: 0x94a3b8, wireframe: true, transparent: true, opacity: 0.28 })
+        );
+        ring.position.set(0, 0, -6 - i * 4);
+        splitSceneLeft.add(ring);
+        act6Objs.leftRings.push({ mesh: ring, speed: (i % 2 === 0 ? 1 : -1) * (1.2 + i * 0.35) });
+      }
+
+      // RIGHT WORLD: PRESENCE (Warm flowing aurora & golden constellation cosmos)
+      splitSceneRight = new THREE.Scene();
+      splitSceneRight.background = new THREE.Color(0x0f0b18);
+      splitSceneRight.fog = new THREE.FogExp2(0x110c1b, 0.022);
+
+      splitCamRight = new THREE.PerspectiveCamera(50, aspect, 0.1, 130);
+      splitCamRight.position.set(0, 0.2, 12);
+
+      const aCount = 1100;
+      const aPos = new Float32Array(aCount * 3);
+      const aCol = new Float32Array(aCount * 3);
+      const aBase = [];
+      const cAur1 = new THREE.Color(0xfbbf24);
+      const cAur2 = new THREE.Color(0xfb923c);
+      const cAur3 = new THREE.Color(0x34d399);
+      const cAur4 = new THREE.Color(0x38bdf8);
+
+      for (let i = 0; i < aCount; i++) {
+        const u = (i / aCount) * 2 - 1;
+        const band = i % 3;
+        const x = u * 16;
+        const y = (band - 1) * 2.4 + Math.sin(u * 4 + band) * 1.4;
+        const z = -6 - Math.cos(u * 3 + band) * 5 + (Math.random() - 0.5) * 3.5;
+
+        aPos[i * 3] = x; aPos[i * 3 + 1] = y; aPos[i * 3 + 2] = z;
+        aBase.push({ x, y, z, phase: u * 4.5 + band * 1.7, amp: 0.6 + Math.random() * 0.8 });
+
+        const c = new THREE.Color();
+        const t = (u + 1) * 0.5;
+        if (band === 0) c.copy(cAur1).lerp(cAur2, t);
+        else if (band === 1) c.copy(cAur2).lerp(cAur3, t);
+        else c.copy(cAur3).lerp(cAur4, t);
+        aCol[i * 3] = c.r; aCol[i * 3 + 1] = c.g; aCol[i * 3 + 2] = c.b;
+      }
+
+      const aGeo = new THREE.BufferGeometry();
+      aGeo.setAttribute('position', new THREE.BufferAttribute(aPos, 3));
+      aGeo.setAttribute('color', new THREE.BufferAttribute(aCol, 3));
+      const auroraPts = new THREE.Points(
+        aGeo,
+        new THREE.PointsMaterial({
+          size: 0.42,
+          map: glowSpriteTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.78,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      splitSceneRight.add(auroraPts);
+      act6Objs.rightAurora = { pts: auroraPts, pos: aPos, base: aBase };
+
+      const constGroup = new THREE.Group();
+      const stars = [];
+      for (let i = 0; i < 24; i++) {
+        const p = new THREE.Vector3((Math.random() - 0.5) * 16, (Math.random() - 0.5) * 10, -3 - Math.random() * 14);
+        stars.push(p);
+        const sp = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowSpriteTexture, color: 0xfef08a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+        );
+        sp.position.copy(p);
+        const sc = 0.5 + Math.random() * 0.65;
+        sp.scale.set(sc, sc, 1);
+        constGroup.add(sp);
+      }
+      const linePts = [];
+      for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+          if (stars[i].distanceTo(stars[j]) < 5.2) linePts.push(stars[i], stars[j]);
+        }
+      }
+      const cLineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
+      constGroup.add(new THREE.LineSegments(
+        cLineGeo,
+        new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending })
+      ));
+      splitSceneRight.add(constGroup);
+      act6Objs.rightConstellation = constGroup;
+    }
+
+    /* ---------- STEP 8 (ACT 7): THE 86,401ST SECOND ---------- */
+    function buildAct7ReturnToNow() {
+      const group = new THREE.Group();
+      sceneGroups[8] = group;
+      mainScene.add(group);
+
+      const ringCount = 920;
+      const rPos = new Float32Array(ringCount * 3);
+      const rCol = new Float32Array(ringCount * 3);
+      const cGold = new THREE.Color(0xfbbf24);
+      const cCream = new THREE.Color(0xfef9c3);
+      const cSky = new THREE.Color(0x38bdf8);
+
+      for (let i = 0; i < ringCount; i++) {
+        const ang = (i / ringCount) * Math.PI * 2;
+        const rad = 5.4 + (Math.random() - 0.5) * 0.65;
+        rPos[i * 3] = Math.cos(ang) * rad;
+        rPos[i * 3 + 1] = Math.sin(ang) * rad;
+        rPos[i * 3 + 2] = (Math.random() - 0.5) * 1.1;
+
+        const c = i % 7 === 0 ? cSky : (i % 2 === 0 ? cGold : cCream);
+        rCol[i * 3] = c.r; rCol[i * 3 + 1] = c.g; rCol[i * 3 + 2] = c.b;
+      }
+
+      const rGeo = new THREE.BufferGeometry();
+      rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
+      rGeo.setAttribute('color', new THREE.BufferAttribute(rCol, 3));
+
+      const ring = new THREE.Points(
+        rGeo,
+        new THREE.PointsMaterial({
+          size: 0.23,
+          map: glowSpriteTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.75,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      group.add(ring);
+      act7Objs.ring = ring;
+    }
+
+    function spawnStarRipple(originVec) {
+      const group = sceneGroups[8];
+      if (!group) return;
+
+      const count = 260;
+      const pos = new Float32Array(count * 3);
+      const vels = [];
+      for (let i = 0; i < count; i++) {
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        const speed = 2.8 + Math.random() * 4.5;
+        const vx = Math.sin(ph) * Math.cos(th) * speed;
+        const vy = Math.sin(ph) * Math.sin(th) * speed;
+        const vz = Math.cos(ph) * speed * 0.55;
+        pos[i * 3] = originVec.x + vx * 0.08;
+        pos[i * 3 + 1] = originVec.y + vy * 0.08;
+        pos[i * 3 + 2] = originVec.z + vz * 0.08;
+        vels.push(new THREE.Vector3(vx, vy, vz));
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        size: 0.38,
+        map: glowSpriteTexture,
+        color: 0xfde047,
+        transparent: true,
+        opacity: 1.0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+
+      const pts = new THREE.Points(geo, mat);
+      group.add(pts);
+      act7Objs.waves.push({ pts, geo, mat, pos, vels, age: 0, maxAge: 3.1 });
+    }
+
+    /* ============================================================
+       5. CAMERA PRESETS, SCENE TRANSITIONS & PLOT TWIST
+       ============================================================ */
+    function updateAct4CameraFromDepth(resetUserOrbit = false) {
+      const d = state.act4Depth / 100; // 0 (Big Bang y=-28) -> 1 (Now y=+40)
+      const y = -28 + d * 68;
+      const dist = 29 - d * 24.2;
+      const fov = 56 - d * 15;
+
+      state.orbit.baseDist = dist;
+      state.orbit.minDist = Math.max(2.6, dist * 0.45);
+      state.orbit.maxDist = dist * 2.1 + 12;
+      state.orbit.baseYaw = d * Math.PI * 0.5;
+      state.orbit.basePitch = 0.08;
+      state.orbit.fov = fov;
+      state.orbit.lookTarget.set(0, y, 0);
+
+      if (resetUserOrbit) {
+        state.orbit.userYawTarget = 0;
+        state.orbit.userPitchTarget = 0;
+        state.orbit.userZoomTarget = 1.0;
+      }
+    }
+
+    function setCameraForStep(step) {
+      const o = state.orbit;
+      o.userYawTarget = 0;
+      o.userPitchTarget = 0;
+      o.userZoomTarget = 1.0;
+
+      if (step === 2) {
+        o.baseDist = 11.4; o.minDist = 5.0; o.maxDist = 24;
+        o.baseYaw = 0.08; o.basePitch = 0.06; o.fov = 48;
+        o.lookTarget.set(0, 0, 0);
+      } else if (step === 3) {
+        const isMobile = window.innerWidth < 768;
+        o.baseDist = isMobile ? 38 : 30; o.minDist = 10; o.maxDist = 54;
+        o.baseYaw = 0.14; o.basePitch = 0.04; o.fov = 50;
+        o.lookTarget.set(0, -0.3, 0);
+      } else if (step === 4) {
+        o.baseDist = 24; o.minDist = 8; o.maxDist = 46;
+        o.baseYaw = 0.0; o.basePitch = 0.05; o.fov = 56;
+        o.lookTarget.set(0, -0.4, -14);
+      } else if (step === 5) {
+        updateAct4CameraFromDepth(true);
+      } else if (step === 6) {
+        o.baseDist = 13.0; o.minDist = 5.5; o.maxDist = 28;
+        o.baseYaw = 0.1; o.basePitch = 0.08; o.fov = 50;
+        o.lookTarget.set(0, -0.2, 0);
+      } else if (step === 8) {
+        o.baseDist = 14.5; o.minDist = 6.0; o.maxDist = 30;
+        o.baseYaw = 0; o.basePitch = 0; o.fov = 48;
+        o.lookTarget.set(0, 0, 0);
+      }
+    }
+
+    function runPlotTwistSequence() {
+      if (state.isTwisting) return;
+      state.isTwisting = true;
+
+      const pptStage = document.getElementById('ppt-stage');
+      const pptWindow = document.getElementById('ppt-window');
+      const pptCard = document.getElementById('ppt-slide-card');
+      const counterEl = document.getElementById('ppt-digital-counter');
+      const revealOverlay = document.getElementById('twist-reveal-overlay');
+
+      // IMMEDIATELY disable pointer-events on PPT stage so clicks are NEVER trapped!
+      pptStage.classList.add('non-interactive');
+      sound.playTwistShatter();
+
+      // Phase 1: Glitch 86,400 -> 86,401 + glowing glass fractures
+      setTimeout(() => {
+        counterEl.textContent = '86,401';
+        counterEl.classList.add('counter-glitch');
+        pptCard.classList.add('ppt-glitching', 'cracking');
+      }, 90);
+
+      // Phase 2: Shatter flat deck into 3D glass shards & unveil real title
+      setTimeout(() => {
+        pptCard.classList.remove('ppt-glitching');
+        pptWindow.classList.add('ppt-shattering');
+        triggerWebGLShatter();
+        revealOverlay.classList.add('visible');
+      }, 360);
+
+      // Hide PPT overlay cleanly right after shatter animation (~900ms after shatter begins)
+      setTimeout(() => {
+        pptStage.style.display = 'none';
+      }, 1220);
+
+      // Phase 3: Arrive serenely in Act 1 with full 3D controls unlocked
+      setTimeout(() => {
+        revealOverlay.classList.remove('visible');
+        state.isTwisting = false;
+        applyStep(2, true);
+      }, 1850);
+    }
+
+    function goToStep(targetStep, allowTwist = false) {
+      if (state.isTwisting) return;
+      const clamped = Math.max(0, Math.min(8, targetStep));
+
+      if (allowTwist && state.step === 1 && clamped === 2) {
+        runPlotTwistSequence();
+        return;
+      }
+
+      if (clamped !== state.step) {
+        if (clamped <= 1 && state.step <= 1) {
+          sound.playPptClick();
+        } else if (clamped >= 2) {
+          sound.playSceneTransition(clamped);
+        }
+      }
+
+      applyStep(clamped, false);
+    }
+
+    function applyStep(step, fromTwist) {
+      state.step = step;
+      sound.setStep(step);
+
+      const pptStage = document.getElementById('ppt-stage');
+      const pptWindow = document.getElementById('ppt-window');
+      const pptCard = document.getElementById('ppt-slide-card');
+      const counterEl = document.getElementById('ppt-digital-counter');
+      const slide0 = document.getElementById('ppt-slide-0');
+      const slide1 = document.getElementById('ppt-slide-1');
+      const canvas = document.getElementById('webgl-canvas');
+
+      if (step <= 1) {
+        pptStage.style.display = 'flex';
+        pptStage.style.opacity = '1';
+        pptStage.classList.remove('non-interactive');
+        pptWindow.classList.remove('ppt-shattering');
+        pptCard.classList.remove('cracking', 'ppt-glitching');
+        counterEl.classList.remove('counter-glitch');
+
+        if (step === 0) {
+          slide0.classList.remove('hidden'); slide0.classList.add('flex');
+          slide1.classList.add('hidden'); slide1.classList.remove('flex');
+        } else {
+          slide0.classList.add('hidden'); slide0.classList.remove('flex');
+          slide1.classList.remove('hidden'); slide1.classList.add('flex');
+          counterEl.textContent = '86,400';
+        }
+      } else {
+        pptStage.classList.add('non-interactive');
+        pptStage.style.opacity = '0';
+        pptStage.style.display = 'none';
+      }
+
+      // Toggle 3D scene group visibility
+      Object.keys(sceneGroups).forEach(k => {
+        sceneGroups[k].visible = (Number(k) === step);
+      });
+
+      // Split screen mode cursor & divider
+      const isSplit = step === 7;
+      document.getElementById('split-divider-layer').classList.toggle('active', isSplit);
+      canvas.classList.toggle('split-mode', isSplit);
+
+      // Top HUD & bottom hint visibility
+      document.getElementById('top-act-badge').style.opacity = step >= 2 ? '1' : '0';
+      document.getElementById('mouse-hint-pill').style.opacity = step >= 2 ? '1' : '0';
+
+      // Bottom Prev / Next state
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      btnPrev.style.opacity = step === 0 ? '0.3' : '1';
+      btnPrev.disabled = step === 0;
+      btnNext.style.opacity = step === 8 ? '0.3' : '1';
+      btnNext.disabled = step === 8;
+
+      const narrativeBox = document.getElementById('narrative-box');
+      const finaleOverlay = document.getElementById('finale-overlay');
+      const controlsDock = document.getElementById('controls-dock');
+
+      if (step >= 2 && step <= 7) {
+        narrativeBox.classList.remove('hidden-state');
+        controlsDock.classList.remove('hidden-state');
+        finaleOverlay.classList.add('hidden-state');
+      } else if (step === 8) {
+        narrativeBox.classList.add('hidden-state');
+        controlsDock.classList.add('hidden-state');
+        finaleOverlay.classList.remove('hidden-state');
+      } else {
+        narrativeBox.classList.add('hidden-state');
+        controlsDock.classList.add('hidden-state');
+        finaleOverlay.classList.add('hidden-state');
+      }
+
+      ['ctrl-act1', 'ctrl-act2', 'ctrl-act3', 'ctrl-act4', 'ctrl-act5', 'ctrl-act6'].forEach((id, idx) => {
+        document.getElementById(id).classList.toggle('hidden', step !== idx + 2);
+      });
+
+      setCameraForStep(step);
+      if (fromTwist) {
+        state.orbit.curDist = 19;
+      }
+
+      updateTexts();
+      updateTimelineUI();
+    }
+
+    /* ============================================================
+       6. SCIENTIFIC READOUTS & BILINGUAL UI SYNC
+       ============================================================ */
+    function formatDistance(meters) {
+      if (meters < 1) return `${(meters * 100).toFixed(1)} cm`;
+      if (meters < 1000) return `${meters.toFixed(1)} m`;
+      return `${Math.round(meters / 1000).toLocaleString()} km`;
+    }
+
+    function formatEarthTravel(meters) {
+      if (meters < 0.001) return `${(meters * 1e6).toFixed(1)} μm`;
+      if (meters < 1) return `${(meters * 1000).toFixed(2)} mm`;
+      if (meters < 1000) return `${meters.toFixed(1)} m`;
+      return `${(meters / 1000).toFixed(2)} km`;
+    }
+
+    function formatLogTime(sec) {
+      if (sec < 1e-6) return `${(sec * 1e9).toFixed(1)} ns`;
+      if (sec < 1e-3) return `${(sec * 1e6).toFixed(1)} μs`;
+      if (sec < 0.99) return `${(sec * 1e3).toFixed(1)} ms`;
+      return `${sec.toFixed(3)} s`;
+    }
+
+    function getAct1Seconds() {
+      return Math.pow(10, -9 + (state.act1Slider / 100) * 9);
+    }
+
+    function updateAct1UI() {
+      const t = I18N[state.lang];
+      const sec = getAct1Seconds();
+      document.getElementById('val-act1-scale').textContent = formatLogTime(sec);
+      document.getElementById('val-act1-photon').textContent = formatDistance(sec * 299792458);
+      document.getElementById('val-act1-earth').textContent = formatEarthTravel(sec * 29780);
+
+      let key = 'ms80';
+      if (sec < 5e-7) key = 'ns';
+      else if (sec < 5e-3) key = 'us';
+      else if (sec < 0.35) key = 'ms80';
+      else key = 'sec1';
+      document.getElementById('desc-act1-landmark').textContent = t.act1Readouts[key];
+
+      const targets = [0, 33.3, 87.8, 100];
+      let nearest = 0, minD = 999;
+      targets.forEach((v, i) => {
+        const d = Math.abs(state.act1Slider - v);
+        if (d < minD) { minD = d; nearest = i; }
+      });
+
+      document.querySelectorAll('.act1-chip').forEach((chip, i) => {
+        chip.className = i === nearest
+          ? 'act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-sky-500/25 border border-sky-400/55 text-sky-100 cursor-pointer transition'
+          : 'act1-chip py-1.5 px-1 rounded-lg text-[11px] font-mono-num bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition';
+      });
+    }
+
+    function updateAct2UI() {
+      const t = I18N[state.lang];
+      const remainFrac = Math.max(0, (100 - state.act2Age) / 100);
+      let keepRatio = 1.0;
+      if (state.act2Sub.sleep) keepRatio -= 0.33;
+      if (state.act2Sub.work) keepRatio -= 0.20;
+      if (state.act2Sub.chores) keepRatio -= 0.15;
+      if (state.act2Sub.screen) keepRatio -= 0.12;
+
+      const freeWeeks = Math.round(5000 * remainFrac * keepRatio);
+      const freePct = Math.round((freeWeeks / 5000) * 100);
+
+      document.getElementById('lbl-act2-free').textContent = t.act2FreeLbl;
+      document.getElementById('val-act2-free').textContent = t.act2FreeVal(freeWeeks, freePct);
+      document.getElementById('lbl-act2-age').textContent = t.act2AgeLbl;
+      document.getElementById('val-act2-age').textContent = t.act2AgeVal(state.act2Age);
+
+      document.querySelectorAll('.act2-pill').forEach(btn => {
+        const cat = btn.dataset.cat;
+        const active = state.act2Sub[cat];
+        btn.querySelector('.pill-text').textContent = t.act2Pills[cat];
+        const dot = btn.querySelector('.pill-dot');
+
+        if (active) {
+          btn.className = 'act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-amber-400/20 border border-amber-400/55 text-amber-100 transition cursor-pointer flex items-center justify-center gap-1.5';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] pill-dot';
+        } else {
+          btn.className = 'act2-pill py-1.5 px-2 rounded-xl text-[11px] font-medium bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition cursor-pointer flex items-center justify-center gap-1.5';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400 pill-dot';
+        }
+      });
+    }
+
+    function updateAct4UI() {
+      const t = I18N[state.lang];
+      const d = state.act4Depth;
+      let idx = 0;
+      if (d >= 93) idx = 3;
+      else if (d >= 66) idx = 2;
+      else if (d >= 24) idx = 1;
+      state.act4EpochIdx = idx;
+
+      document.getElementById('act4-epoch-caption').textContent = t.act4Captions[idx];
+      document.querySelectorAll('.epoch-pill').forEach((p, j) => {
+        p.textContent = t.act4Pills[j];
+        p.className = j === idx
+          ? 'epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-amber-400/20 border border-amber-400/55 text-amber-200 cursor-pointer transition'
+          : 'epoch-pill py-1.5 px-2 rounded-lg text-[11px] font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15 cursor-pointer transition';
+      });
+    }
+
+    function updateAct5UI() {
+      document.getElementById('val-act5-entropy').textContent = `${Math.round(state.act5TargetEntropy * 100)}%`;
+    }
+
+    function updateTexts() {
+      const t = I18N[state.lang];
+      const ch = t.chapters[state.step];
+
+      document.getElementById('lang-zh-span').className = state.lang === 'zh' ? 'text-sky-300 font-semibold' : 'text-slate-400';
+      document.getElementById('lang-en-span').className = state.lang === 'en' ? 'text-sky-300 font-semibold' : 'text-slate-400';
+
+      document.getElementById('ppt-filename').textContent = t.pptFilename;
+      document.getElementById('ppt-saved-tag').textContent = t.pptSaved;
+      ['ppt-tab-file', 'ppt-tab-home', 'ppt-tab-insert', 'ppt-tab-design', 'ppt-tab-trans', 'ppt-tab-anim', 'ppt-tab-show'].forEach((id, i) => {
+        document.getElementById(id).textContent = t.pptTabs[i];
+      });
+      document.getElementById('ppt0-dept-top').textContent = t.ppt0Dept;
+      document.getElementById('ppt0-title').textContent = t.ppt0Title;
+      document.getElementById('pie-lbl-sleep').textContent = t.pieSleep;
+      document.getElementById('pie-lbl-work').textContent = t.pieWork;
+      document.getElementById('pie-lbl-life').textContent = t.pieLife;
+      document.getElementById('ppt0-pie-caption').textContent = t.ppt0PieCap;
+      document.getElementById('ppt0-agenda-hdr').textContent = t.ppt0AgendaHdr;
+      document.getElementById('ppt0-b1').textContent = t.ppt0Bullets[0];
+      document.getElementById('ppt0-b2').textContent = t.ppt0Bullets[1];
+      document.getElementById('ppt0-b3').textContent = t.ppt0Bullets[2];
+      document.getElementById('ppt0-hint').textContent = t.ppt0Hint;
+      document.getElementById('btn-ppt0-next').textContent = t.pptBtnNext;
+
+      document.getElementById('ppt1-title').textContent = t.ppt1Title;
+      document.getElementById('ppt1-lead').textContent = t.ppt1Lead;
+      document.getElementById('ppt1-counter-label').textContent = t.ppt1CounterLbl;
+      document.getElementById('ppt1-sub').textContent = t.ppt1Sub;
+      document.getElementById('ppt1-hint').textContent = t.ppt1Hint;
+      document.getElementById('btn-ppt1-next').textContent = t.pptBtnNext;
+
+      document.getElementById('twist-reveal-title').textContent = t.twistTitle;
+      document.getElementById('twist-reveal-sub').textContent = t.twistSub;
+
+      document.getElementById('hud-act-code').textContent = ch.code;
+      document.getElementById('hud-act-name').textContent = ch.name;
+      document.getElementById('scene-title').textContent = ch.title;
+      document.getElementById('scene-desc').textContent = ch.desc;
+
+      document.getElementById('notes-header-title').textContent = t.notesHeader;
+      document.getElementById('notes-body').textContent = ch.note;
+
+      document.getElementById('mouse-hint-pill').textContent = state.step === 7 ? t.mouseHintSplit : t.mouseHint;
+      document.getElementById('txt-btn-prev').textContent = t.btnPrev;
+      document.getElementById('txt-btn-next').textContent = t.btnNext;
+
+      document.getElementById('lbl-act1-scale').textContent = t.act1ScaleLbl;
+      document.getElementById('lbl-act1-photon').textContent = t.act1PhotonLbl;
+      document.getElementById('lbl-act1-earth').textContent = t.act1EarthLbl;
+      updateAct1UI();
+      updateAct2UI();
+
+      document.getElementById('btn-act3-linear').textContent = t.act3Linear;
+      document.getElementById('btn-act3-log').textContent = t.act3Log;
+      document.getElementById('act3-midpoint-hint').textContent = state.act3LogMode ? t.act3HintLog : t.act3HintLinear;
+
+      updateAct4UI();
+
+      document.getElementById('lbl-act5-order').textContent = t.act5Order;
+      document.getElementById('lbl-act5-chaos').textContent = t.act5Chaos;
+      document.getElementById('btn-act5-shatter').textContent = t.act5Shatter;
+      document.getElementById('btn-act5-rewind').textContent = t.act5Rewind;
+      updateAct5UI();
+
+      document.getElementById('txt-split-left').textContent = t.splitLeft;
+      document.getElementById('txt-split-right').textContent = t.splitRight;
+      document.getElementById('txt-act6-drag-hint').textContent = t.act6Hint;
+
+      document.getElementById('finale-kicker').textContent = t.finaleKicker;
+      document.getElementById('finale-copy').textContent = t.finaleCopy;
+      document.getElementById('txt-btn-ignite').textContent = t.btnIgnite;
+      document.getElementById('ignite-counter-text').textContent = t.igniteCount(state.ignitedCount);
+      document.getElementById('btn-replay').textContent = t.btnReplay;
+
+      document.querySelectorAll('.timeline-node .tooltip').forEach((el, idx) => {
+        el.textContent = `${t.chapters[idx].code} · ${t.chapters[idx].name}`;
+      });
+    }
+
+    /* ============================================================
+       7. BULLETPROOF MOUSE, ORBIT, ZOOM, CLICK-VS-DRAG & UI BINDINGS
+       ============================================================ */
+    function buildTimeline() {
+      const nav = document.getElementById('chapter-timeline');
+      nav.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'timeline-node';
+        btn.setAttribute('aria-label', `Jump to step ${i}`);
+        btn.innerHTML = `<span class="dot"></span><span class="tooltip"></span>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sound.unlock();
+          goToStep(i, false);
+        });
+        nav.appendChild(btn);
+      }
+    }
+
+    function updateTimelineUI() {
+      document.querySelectorAll('.timeline-node').forEach((n, idx) => {
+        n.classList.toggle('active', idx === state.step);
+      });
+    }
+
+    function syncAudioIcons() {
+      const isOff = sound.muted || sound.volumePct === 0;
+      document.getElementById('icon-audio-on').classList.toggle('hidden', isOff);
+      document.getElementById('icon-audio-off').classList.toggle('hidden', !isOff);
+      document.getElementById('val-volume').textContent = isOff ? '0%' : `${sound.volumePct}%`;
+    }
+
+    function setSplitRatioFromClientX(clientX) {
+      const ratio = Math.max(0.06, Math.min(0.94, clientX / window.innerWidth));
+      state.splitRatio = ratio;
+      document.getElementById('split-line').style.left = `${ratio * 100}%`;
+      document.getElementById('split-label-left').style.opacity = ratio < 0.2 ? '0.2' : '1';
+      document.getElementById('split-label-right').style.opacity = ratio > 0.8 ? '0.2' : '1';
+    }
+
+    function triggerAct7Ignite(worldVec) {
+      sound.unlock();
+      sound.playIgniteChord(state.ignitedCount);
+      state.ignitedCount++;
+      if (state.webglReady) spawnStarRipple(worldVec);
+      document.getElementById('ignite-counter-text').textContent = I18N[state.lang].igniteCount(state.ignitedCount);
+    }
+
+    function triggerAct5Shatter() {
+      state.act5TargetEntropy = 1;
+      document.getElementById('slider-act5-entropy').value = 100;
+      updateAct5UI();
+      sound.playCrystalCascade(false);
+    }
+
+    function triggerAct5Rewind() {
+      state.act5TargetEntropy = 0;
+      document.getElementById('slider-act5-entropy').value = 0;
+      updateAct5UI();
+      sound.playCrystalCascade(true);
+    }
+
+    function bindEvents() {
+      // Unlock Web Audio safely on first gesture (never preventDefault)
+      const unlockOnce = () => {
+        sound.unlock();
+        window.removeEventListener('pointerdown', unlockOnce);
+      };
+      window.addEventListener('pointerdown', unlockOnce);
+
+      // CRITICAL: Stop propagation on ALL explicit interactive UI panels/controls
+      // so dragging sliders or clicking HUD buttons NEVER drags the 3D canvas!
+      document.querySelectorAll('.ui-interactive').forEach(el => {
+        el.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
+        el.addEventListener('mousedown', (e) => { e.stopPropagation(); });
+      });
+
+      // === ACT 0A & 0B: CLICK SLIDE BODY OR PROMINENT NEXT BUTTONS ===
+      const advanceFromPpt = (e) => {
+        e.stopPropagation();
+        sound.unlock();
+        goToStep(state.step + 1, true);
+      };
+      document.getElementById('btn-ppt0-next').addEventListener('click', advanceFromPpt);
+      document.getElementById('btn-ppt1-next').addEventListener('click', advanceFromPpt);
+      document.getElementById('ppt-slide-card').addEventListener('click', advanceFromPpt);
+
+      // === GLOBAL PREV / NEXT NAVIGATION ===
+      document.getElementById('btn-next').addEventListener('click', () => {
+        sound.unlock();
+        goToStep(state.step + 1, true);
+      });
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        sound.unlock();
+        goToStep(state.step - 1, false);
+      });
+
+      // === KEYBOARD SHORTCUTS ===
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        sound.unlock();
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goToStep(state.step + 1, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToStep(state.step - 1, false);
+        } else if (e.key === 'n' || e.key === 'N') {
+          toggleNotes();
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleAudioMute();
+        }
+      });
+
+      // === TOP-RIGHT HUD CONTROLS ===
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        sound.unlock();
+        sound.playMicroTick(0.75, true);
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        updateTexts();
+      });
+
+      document.getElementById('btn-audio').addEventListener('click', toggleAudioMute);
+      document.getElementById('slider-volume').addEventListener('input', (e) => {
+        sound.unlock();
+        sound.setVolume(parseInt(e.target.value, 10));
+        syncAudioIcons();
+      });
+
+      document.getElementById('btn-notes').addEventListener('click', toggleNotes);
+      document.getElementById('btn-close-notes').addEventListener('click', () => {
+        state.notesOpen = false;
+        document.getElementById('notes-drawer').classList.add('closed');
+      });
+
+      // === ACT 1 CONTROLS ===
+      const slider1 = document.getElementById('slider-act1');
+      slider1.addEventListener('input', (e) => {
+        sound.unlock();
+        state.act1Slider = parseFloat(e.target.value);
+        updateAct1UI();
+        sound.playMicroTick(state.act1Slider / 100);
+      });
+      document.querySelectorAll('.act1-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          sound.unlock();
+          state.act1Slider = parseFloat(chip.dataset.val);
+          slider1.value = state.act1Slider;
+          updateAct1UI();
+          sound.playMicroTick(state.act1Slider / 100, true);
+        });
+      });
+
+      // === ACT 2 CONTROLS (AGE SLIDER + 4 DEDUCTION PILLS) ===
+      document.getElementById('slider-act2-age').addEventListener('input', (e) => {
+        sound.unlock();
+        state.act2Age = parseInt(e.target.value, 10);
+        updateAct2Colors();
+        updateAct2UI();
+        sound.playMicroTick(state.act2Age / 100);
+      });
+      document.querySelectorAll('.act2-pill').forEach((pill, idx) => {
+        pill.addEventListener('click', () => {
+          sound.unlock();
+          const cat = pill.dataset.cat;
+          state.act2Sub[cat] = !state.act2Sub[cat];
+          sound.playMicroTick(0.2 + idx * 0.2, true);
+          updateAct2Colors();
+          updateAct2UI();
+        });
+      });
+
+      // === ACT 3 CONTROLS ===
+      const btnLin = document.getElementById('btn-act3-linear');
+      const btnLog = document.getElementById('btn-act3-log');
+      const setAct3Mode = (isLog) => {
+        sound.unlock();
+        if (state.act3LogMode === isLog) return;
+        state.act3LogMode = isLog;
+        sound.playMicroTick(isLog ? 0.85 : 0.3, true);
+        btnLin.className = !isLog
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/25 border border-sky-400/50 text-white transition cursor-pointer'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 transition cursor-pointer';
+        btnLog.className = isLog
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-amber-400/25 border border-amber-400/55 text-amber-100 transition cursor-pointer'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 transition cursor-pointer';
+        updateTexts();
+      };
+      btnLin.addEventListener('click', () => setAct3Mode(false));
+      btnLog.addEventListener('click', () => setAct3Mode(true));
+
+      // === ACT 4 CONTROLS (EPOCH BUTTONS + DEPTH SLIDER) ===
+      const slider4 = document.getElementById('slider-act4-depth');
+      slider4.addEventListener('input', (e) => {
+        sound.unlock();
+        state.act4Depth = parseFloat(e.target.value);
+        updateAct4CameraFromDepth(false);
+        updateAct4UI();
+        sound.playMicroTick(state.act4Depth / 100);
+      });
+      document.querySelectorAll('.epoch-pill').forEach((pill, idx) => {
+        pill.addEventListener('click', () => {
+          sound.unlock();
+          state.act4Depth = parseFloat(pill.dataset.depth);
+          slider4.value = state.act4Depth;
+          updateAct4CameraFromDepth(true);
+          updateAct4UI();
+          sound.playMicroTick(idx / 3, true);
+        });
+      });
+
+      // === ACT 5 CONTROLS ===
+      const slider5 = document.getElementById('slider-act5-entropy');
+      slider5.addEventListener('input', (e) => {
+        sound.unlock();
+        state.act5TargetEntropy = parseFloat(e.target.value) / 100;
+        updateAct5UI();
+        sound.playMicroTick(1 - state.act5TargetEntropy);
+      });
+      document.getElementById('btn-act5-shatter').addEventListener('click', () => {
+        sound.unlock();
+        triggerAct5Shatter();
+      });
+      document.getElementById('btn-act5-rewind').addEventListener('click', () => {
+        sound.unlock();
+        triggerAct5Rewind();
+      });
+
+      // === ACT 6 SPLIT-SCREEN HANDLE DRAG ===
+      const splitLine = document.getElementById('split-line');
+      splitLine.addEventListener('pointerdown', (e) => {
+        if (state.step !== 7) return;
+        e.stopPropagation();
+        sound.unlock();
+        state.isDraggingSplitHandle = true;
+        splitLine.classList.add('dragging');
+        setSplitRatioFromClientX(e.clientX);
+      });
+
+      // === ACT 7 BUTTONS ===
+      document.getElementById('btn-ignite').addEventListener('click', () => {
+        triggerAct7Ignite(new THREE.Vector3(0, 0, 0));
+      });
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        sound.unlock();
+        sound.playPptClick();
+        goToStep(0, false);
+      });
+
+      // ============================================================
+      // DIRECT 3D WEBGL CANVAS MOUSE/TOUCH INTERACTIONS (ORBIT + ZOOM + CLICK)
+      // ============================================================
+      const canvas = document.getElementById('webgl-canvas');
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.step < 2 || state.isTwisting) return;
+        sound.unlock();
+        state.pointer.isDown = true;
+        state.pointer.startX = e.clientX;
+        state.pointer.startY = e.clientY;
+        state.pointer.lastX = e.clientX;
+        state.pointer.lastY = e.clientY;
+        state.pointer.movedDist = 0;
+
+        if (state.step === 7) {
+          // Act 6: dragging anywhere on canvas adjusts the live split screen
+          setSplitRatioFromClientX(e.clientX);
+          splitLine.classList.add('dragging');
+        } else {
+          canvas.classList.add('dragging');
+        }
+
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        state.pointer.ndcX = (e.clientX / window.innerWidth) * 2 - 1;
+        state.pointer.ndcY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+        // Act 6 center divider handle drag
+        if (state.isDraggingSplitHandle) {
+          setSplitRatioFromClientX(e.clientX);
+          return;
+        }
+
+        // Act 2 hover pulse calculation (even when not dragging)
+        if (state.step === 3 && state.webglReady && !state.pointer.isDown) {
+          raycaster.setFromCamera({ x: state.pointer.ndcX, y: state.pointer.ndcY }, mainCamera);
+          if (raycaster.ray.intersectPlane(hoverPlane, tmpVec)) {
+            state.act2HoverLocal.copy(tmpVec);
+            state.act2HoverActive = true;
+          } else {
+            state.act2HoverActive = false;
+          }
+        } else if (state.step !== 3) {
+          state.act2HoverActive = false;
+        }
+
+        if (!state.pointer.isDown) return;
+
+        const dx = e.clientX - state.pointer.lastX;
+        const dy = e.clientY - state.pointer.lastY;
+        state.pointer.lastX = e.clientX;
+        state.pointer.lastY = e.clientY;
+        state.pointer.movedDist += Math.hypot(dx, dy);
+
+        if (state.step === 7) {
+          // Act 6: horizontal wipe anywhere on canvas
+          setSplitRatioFromClientX(e.clientX);
+        } else {
+          // Acts 1–5 & 7: Smooth 3D Camera Orbit (yaw & pitch)
+          state.orbit.userYawTarget -= dx * 0.0068;
+          state.orbit.userPitchTarget = Math.max(
+            -1.05,
+            Math.min(1.05, state.orbit.userPitchTarget + dy * 0.0058)
+          );
+        }
+      });
+
+      const handlePointerEnd = (e) => {
+        if (state.isDraggingSplitHandle) {
+          state.isDraggingSplitHandle = false;
+          splitLine.classList.remove('dragging');
+        }
+        if (!state.pointer.isDown) return;
+
+        const wasClick = state.pointer.movedDist < 6;
+        state.pointer.isDown = false;
+        canvas.classList.remove('dragging');
+        splitLine.classList.remove('dragging');
+
+        if (canvas.releasePointerCapture && e.pointerId !== undefined) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        // Smart Click vs Drag (< 6px = intentional click!)
+        if (wasClick && state.webglReady) {
+          const ndc = {
+            x: (e.clientX / window.innerWidth) * 2 - 1,
+            y: -(e.clientY / window.innerHeight) * 2 + 1
+          };
+
+          // Act 5: Click directly on the octahedral crystal to shatter (or rewind if fully shattered)
+          if (state.step === 6 && act5Objs.hitMesh) {
+            raycaster.setFromCamera(ndc, mainCamera);
+            const hits = raycaster.intersectObject(act5Objs.hitMesh, false);
+            if (hits.length > 0) {
+              if (state.act5TargetEntropy < 0.5) triggerAct5Shatter();
+              else triggerAct5Rewind();
+            }
+          }
+
+          // Act 7: Single-click anywhere in space blooms a golden 3D star ripple + felt piano chord
+          if (state.step === 8) {
+            raycaster.setFromCamera(ndc, mainCamera);
+            // Intersect plane facing camera passing through origin (0,0,0)
+            const camDir = new THREE.Vector3();
+            mainCamera.getWorldDirection(camDir);
+            const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(camDir, new THREE.Vector3(0, 0, 0));
+            const hitPt = new THREE.Vector3();
+            if (raycaster.ray.intersectPlane(plane, hitPt)) {
+              triggerAct7Ignite(hitPt);
+            } else {
+              triggerAct7Ignite(new THREE.Vector3(0, 0, 0));
+            }
+          }
+        }
+      };
+
+      window.addEventListener('pointerup', handlePointerEnd);
+      window.addEventListener('pointercancel', handlePointerEnd);
+
+      // Mouse Wheel Zoom (passive: false ONLY on #webgl-canvas!)
+      canvas.addEventListener('wheel', (e) => {
+        if (state.step < 2 || state.step === 7 || state.isTwisting) return;
+        e.preventDefault();
+        const factor = 1 + e.deltaY * 0.0011;
+        const minZoom = state.orbit.minDist / state.orbit.baseDist;
+        const maxZoom = state.orbit.maxDist / state.orbit.baseDist;
+        state.orbit.userZoomTarget = Math.max(minZoom, Math.min(maxZoom, state.orbit.userZoomTarget * factor));
+      }, { passive: false });
+
+      // Responsive Window Resize
+      window.addEventListener('resize', () => {
+        if (!state.webglReady) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        mainCamera.aspect = w / h;
+        mainCamera.updateProjectionMatrix();
+        if (splitCamLeft && splitCamRight) {
+          splitCamLeft.aspect = w / h;
+          splitCamLeft.updateProjectionMatrix();
+          splitCamRight.aspect = w / h;
+          splitCamRight.updateProjectionMatrix();
+        }
+      });
+    }
+
+    function toggleAudioMute() {
+      sound.unlock();
+      sound.setMuted(!sound.muted);
+      syncAudioIcons();
+    }
+
+    function toggleNotes() {
+      state.notesOpen = !state.notesOpen;
+      document.getElementById('notes-drawer').classList.toggle('closed', !state.notesOpen);
+    }
+
+    /* ============================================================
+       8. MAIN 60FPS ANIMATION LOOP
+       ============================================================ */
+    let lastTime = 0;
+
+    function animate(nowMs) {
+      requestAnimationFrame(animate);
+
+      const t = nowMs * 0.001;
+      const dt = Math.min(0.05, lastTime ? (nowMs - lastTime) * 0.001 : 0.016);
+      lastTime = nowMs;
+
+      // Always keep Act 7 live clock ticking even if WebGL were unavailable
+      if (state.step === 8) updateFinaleClockDOM();
+
+      if (!state.webglReady) return;
+
+      // Plot Twist 3D Glass Shards
+      if (twistShardActive && twistShards) {
+        twistShardTime += dt;
+        const { mesh, data, mat } = twistShards;
+        for (let i = 0; i < data.length; i++) {
+          const d = data[i];
+          dummyObj.position.copy(d.startPos).addScaledVector(d.vel, twistShardTime);
+          dummyObj.rotation.set(
+            d.rotSpeed.x * twistShardTime,
+            d.rotSpeed.y * twistShardTime,
+            d.rotSpeed.z * twistShardTime
+          );
+          dummyObj.scale.copy(d.scale);
+          dummyObj.updateMatrix();
+          mesh.setMatrixAt(i, dummyObj.matrix);
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        mat.opacity = Math.max(0, 1 - twistShardTime / 1.55);
+        if (twistShardTime > 1.65) {
+          twistShardActive = false;
+          mesh.visible = false;
+        }
+      }
+
+      if (starfieldPoints) {
+        starfieldPoints.rotation.y = t * 0.012;
+        starfieldPoints.rotation.x = Math.sin(t * 0.01) * 0.04;
+      }
+
+      // === ACT 6 (STEP 7): TRUE DUAL-VIEWPORT SCISSOR SPLIT-SCREEN ===
+      if (state.step === 7) {
+        animateAct6(t, dt);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const splitX = Math.floor(w * state.splitRatio);
+
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, w, h);
+
+        renderer.setScissor(0, 0, splitX, h);
+        renderer.render(splitSceneLeft, splitCamLeft);
+
+        renderer.setScissor(splitX, 0, w - splitX, h);
+        renderer.render(splitSceneRight, splitCamRight);
+
+        renderer.setScissorTest(false);
+        return;
+      }
+
+      // === SMOOTH ORBIT & ZOOM CAMERA DAMPING ===
+      const o = state.orbit;
+      o.userYaw += (o.userYawTarget - o.userYaw) * 0.1;
+      o.userPitch += (o.userPitchTarget - o.userPitch) * 0.1;
+      o.userZoom += (o.userZoomTarget - o.userZoom) * 0.1;
+
+      const targetDist = o.baseDist * o.userZoom;
+      o.curDist += (targetDist - o.curDist) * 0.085;
+      o.curYaw += ((o.baseYaw + o.userYaw) - o.curYaw) * 0.095;
+      o.curPitch += (Math.max(-1.2, Math.min(1.2, o.basePitch + o.userPitch)) - o.curPitch) * 0.095;
+      o.curLook.lerp(o.lookTarget, 0.085);
+
+      const cosP = Math.cos(o.curPitch);
+      mainCamera.position.set(
+        o.curLook.x + o.curDist * cosP * Math.sin(o.curYaw),
+        o.curLook.y + o.curDist * Math.sin(o.curPitch),
+        o.curLook.z + o.curDist * cosP * Math.cos(o.curYaw)
+      );
+      mainCamera.lookAt(o.curLook);
+
+      if (Math.abs(mainCamera.fov - o.fov) > 0.05) {
+        mainCamera.fov += (o.fov - mainCamera.fov) * 0.08;
+        mainCamera.updateProjectionMatrix();
+      }
+
+      // Per-Act Updates
+      if (state.step === 2) animateAct1(t, dt);
+      else if (state.step === 3) animateAct2(t, dt);
+      else if (state.step === 4) animateAct3(t, dt);
+      else if (state.step === 5) animateAct4(t);
+      else if (state.step === 6) animateAct5(t);
+      else if (state.step === 8) animateAct7(t, dt);
+
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+      renderer.render(mainScene, mainCamera);
+    }
+
+    function animateAct1(t, dt) {
+      const norm = state.act1Slider / 100;
+      const speed = Math.pow(norm, 2.2) * 1.15 + 0.03;
+
+      act1Objs.coreGroup.rotation.y += dt * (0.42 * speed);
+      act1Objs.photonOrbit.rotation.y -= dt * (6.2 * speed);
+
+      act1Objs.pulseRings.forEach((item) => {
+        item.phase = (item.phase + dt * (0.38 * speed + 0.04)) % 1;
+        const sc = 1.5 + item.phase * 5.2;
+        item.mesh.scale.setScalar(sc);
+        item.mesh.material.opacity = Math.sin(item.phase * Math.PI) * 0.62;
+      });
+
+      act1Objs.synGroup.rotation.y += dt * (0.28 * speed);
+      act1Objs.synGroup.rotation.x = Math.sin(t * 0.35) * 0.22;
+      const neuralPeak = Math.exp(-Math.pow((norm - 0.87) * 5.0, 2));
+      act1Objs.synNodes.forEach((sn) => {
+        const wave = 0.5 + 0.5 * Math.sin(t * (2.5 + speed * 4) + sn.phase);
+        const s = 0.75 + wave * 0.55 + neuralPeak * 0.45;
+        sn.halo.scale.set(s, s, 1);
+        sn.halo.material.opacity = 0.32 + wave * 0.4 + neuralPeak * 0.25;
+      });
+    }
+
+    function animateAct2(t) {
+      const { instanced, ROWS, COLS, spacingX, spacingY, offsetX, offsetY, category, curZ, curScale } = act2Objs;
+      const hx = state.act2HoverLocal.x;
+      const hy = state.act2HoverLocal.y;
+      const hoverOn = state.act2HoverActive;
+
+      for (let r = 0; r < ROWS; r++) {
+        const isPast = r < state.act2Age;
+        const y = offsetY - r * spacingY;
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const x = c * spacingX - offsetX;
+          const subtracted = !isPast && isAct2CubeSubtracted(category[idx]);
+
+          let targetZ, targetSc;
+          if (isPast) {
+            targetZ = -1.6;
+            targetSc = 0.66;
+          } else if (subtracted) {
+            targetZ = -3.4;
+            targetSc = 0.36;
+          } else {
+            const wave = Math.sin(t * 1.5 + c * 0.16 + r * 0.11) * 0.14;
+            targetZ = 0.25 + wave;
+            targetSc = 1.04;
+          }
+
+          // Responsive Mouse Hover Pulse on nearby 5,000-week blocks
+          if (hoverOn) {
+            const dx = x - hx;
+            const dy = y - hy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 6.25) {
+              const boost = Math.exp(-d2 * 0.45);
+              targetZ += boost * 1.45;
+              targetSc += boost * 0.45;
+            }
+          }
+
+          curZ[idx] += (targetZ - curZ[idx]) * 0.12;
+          curScale[idx] += (targetSc - curScale[idx]) * 0.12;
+
+          dummyObj.position.set(x, y, curZ[idx]);
+          dummyObj.rotation.set(0, 0, 0);
+          dummyObj.scale.setScalar(curScale[idx]);
+          dummyObj.updateMatrix();
+          instanced.setMatrixAt(idx, dummyObj.matrix);
+        }
+      }
+      instanced.instanceMatrix.needsUpdate = true;
+    }
+
+    function animateAct3(t, dt) {
+      const { arches, curZ, marker18, stream, sPos } = act3Objs;
+      const isLog = state.act3LogMode;
+
+      for (let i = 0; i < arches.length; i++) {
+        const age = i + 1;
+        const norm = isLog ? Math.pow((age - 1) / 79, 0.45) : (age - 1) / 79;
+        const targetZ = 8 - norm * 116;
+        curZ[i] += (targetZ - curZ[i]) * 0.08;
+        arches[i].mesh.position.z = curZ[i];
+      }
+
+      marker18.position.z = curZ[17];
+      const p = 1 + Math.sin(t * 3.2) * 0.032;
+      marker18.scale.set(p, p, 1);
+
+      for (let i = 0; i < sPos.length; i += 3) {
+        sPos[i + 2] += dt * (isLog ? 17 : 10);
+        if (sPos[i + 2] > 14) sPos[i + 2] = -112;
+      }
+      stream.geometry.attributes.position.needsUpdate = true;
+    }
+
+    function animateAct4(t) {
+      act4Objs.spireGroup.rotation.y = t * 0.08;
+      const p = 2.1 + Math.sin(t * 3.0) * 0.42;
+      act4Objs.apexSprite.scale.set(p, p, 1);
+      act4Objs.epochRings.forEach((ring, i) => {
+        ring.material.opacity = (i === state.act4EpochIdx) ? 0.78 + Math.sin(t * 3.8) * 0.2 : 0.22;
+      });
+    }
+
+    function animateAct5(t) {
+      state.act5Entropy += (state.act5TargetEntropy - state.act5Entropy) * 0.08;
+      const e = state.act5Entropy;
+      const easeE = e * e * (3 - 2 * e);
+
+      const { instanced, wireOct, COUNT, orderedPos, orderedRot, chaosVel, chaosRot, shardScale } = act5Objs;
+
+      const cCrystal = new THREE.Color(0x38bdf8);
+      const cAmber = new THREE.Color(0xfb923c);
+      const cDust = new THREE.Color(0xf43f5e);
+
+      sceneGroups[6].rotation.y = t * (0.22 - easeE * 0.14);
+      sceneGroups[6].rotation.x = Math.sin(t * 0.32) * 0.12;
+
+      wireOct.material.opacity = Math.max(0, 0.38 * (1 - easeE * 2.2));
+      wireOct.scale.set(1 + easeE * 0.24, (1 + easeE * 0.24) * 1.24, 1 + easeE * 0.24);
+
+      for (let i = 0; i < COUNT; i++) {
+        const op = orderedPos[i];
+        const cv = chaosVel[i];
+        const or = orderedRot[i];
+        const cr = chaosRot[i];
+
+        const swirl = easeE * 0.55;
+        dummyObj.position.set(
+          op.x + cv.x * easeE + Math.sin(t * 0.85 + i) * swirl,
+          op.y + cv.y * easeE + Math.cos(t * 0.75 + i) * swirl,
+          op.z + cv.z * easeE
+        );
+        dummyObj.rotation.set(
+          or.x + cr.x * easeE + t * easeE * 0.55,
+          or.y + cr.y * easeE + t * easeE * 0.45,
+          or.z + cr.z * easeE
+        );
+        dummyObj.scale.setScalar(shardScale[i] * (1 - easeE * 0.35));
+        dummyObj.updateMatrix();
+        instanced.setMatrixAt(i, dummyObj.matrix);
+
+        if (easeE < 0.5) tmpColor.copy(cCrystal).lerp(cAmber, easeE * 2);
+        else tmpColor.copy(cAmber).lerp(cDust, (easeE - 0.5) * 2);
+        instanced.setColorAt(i, tmpColor);
+      }
+      instanced.instanceMatrix.needsUpdate = true;
+      instanced.instanceColor.needsUpdate = true;
+    }
+
+    function animateAct6(t, dt) {
+      splitCamLeft.position.set(0, 0, 8);
+      splitCamLeft.lookAt(0, 0, -20);
+
+      act6Objs.leftTunnels.forEach(frame => {
+        frame.position.z += dt * 16.5;
+        if (frame.position.z > 8) frame.position.z -= 24 * 2.6;
+      });
+      act6Objs.leftRings.forEach(item => {
+        item.mesh.rotation.z += dt * item.speed;
+      });
+
+      splitCamRight.position.x = state.pointer.ndcX * 0.9 + Math.sin(t * 0.35) * 0.65;
+      splitCamRight.position.y = 0.2 + state.pointer.ndcY * 0.55 + Math.cos(t * 0.42) * 0.42;
+      splitCamRight.lookAt(0, 0.1, -6);
+
+      if (act6Objs.rightAurora) {
+        const { pts, pos, base } = act6Objs.rightAurora;
+        for (let i = 0; i < base.length; i++) {
+          const b = base[i];
+          pos[i * 3 + 1] = b.y + Math.sin(t * 0.75 + b.phase) * b.amp;
+          pos[i * 3 + 2] = b.z + Math.cos(t * 0.55 + b.phase) * 0.6;
+        }
+        pts.geometry.attributes.position.needsUpdate = true;
+      }
+      if (act6Objs.rightConstellation) {
+        act6Objs.rightConstellation.rotation.y = Math.sin(t * 0.16) * 0.12;
+        act6Objs.rightConstellation.position.y = Math.sin(t * 0.4) * 0.25;
+      }
+    }
+
+    function updateFinaleClockDOM() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const ms = String(now.getMilliseconds()).padStart(3, '0');
+      document.getElementById('finale-clock').textContent = `${hh}:${mm}:${ss}.${ms}`;
+
+      const elapsedSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      document.getElementById('finale-elapsed').textContent = I18N[state.lang].finaleElapsed(elapsedSec);
+    }
+
+    function animateAct7(t, dt) {
+      if (act7Objs.ring) {
+        act7Objs.ring.rotation.z = t * 0.038;
+        act7Objs.ring.scale.setScalar(1 + Math.sin(t * 1.05) * 0.032);
+      }
+
+      const waves = act7Objs.waves;
+      for (let w = waves.length - 1; w >= 0; w--) {
+        const wave = waves[w];
+        wave.age += dt;
+        const p = wave.age / wave.maxAge;
+        for (let i = 0; i < wave.vels.length; i++) {
+          wave.pos[i * 3] += wave.vels[i].x * dt * (1 - p * 0.45);
+          wave.pos[i * 3 + 1] += wave.vels[i].y * dt * (1 - p * 0.45);
+          wave.pos[i * 3 + 2] += wave.vels[i].z * dt * (1 - p * 0.45);
+        }
+        wave.geo.attributes.position.needsUpdate = true;
+        wave.mat.opacity = Math.max(0, (1 - p) * (1 - p));
+
+        if (wave.age >= wave.maxAge) {
+          sceneGroups[8].remove(wave.pts);
+          wave.geo.dispose();
+          wave.mat.dispose();
+          waves.splice(w, 1);
+        }
+      }
+    }
+
+    /* ============================================================
+       9. BOOTSTRAP ON WINDOW LOAD (UI BINDS INDEPENDENTLY OF WEBGL)
+       ============================================================ */
+    window.onload = function () {
+      // 1) Bind all UI & Navigation first so buttons/sliders work 100% reliably
+      buildTimeline();
+      bindEvents();
+      syncAudioIcons();
+
+      // 2) Initialize Three.js WebGL safely
+      initThreeSafe();
+
+      // 3) Enter Act 0A and start animation loop
+      applyStep(0, false);
+      requestAnimationFrame(animate);
+    };
+  })();
+  </script>
+</body>
+</html>
